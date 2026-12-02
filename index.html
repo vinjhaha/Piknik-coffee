@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="morning">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Piknik Coffee &amp; Bistro di Jl. Letkol Isdiman No.63 Purbalingga. Buka setiap hari 07.00 - 23.00 WIB untuk Slow Morning, hidangan bistro, kopi Nusantara, live music, dan reservasi meja.">
+  <title>Piknik Coffee &amp; Bistro | Ruang Kopi Pagi &amp; Bistro di Purbalingga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/menu-data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <header class="site-header" id="beranda">
+    <div class="container header-inner">
+      <a class="brand-link" href="#beranda" aria-label="Piknik Coffee dan Bistro, kembali ke atas">
+        <span class="brand-arch-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 40" width="28" height="32" fill="none">
+            <path d="M5 18C5 10.82 10.82 5 18 5C25.18 5 31 10.82 31 18V35H5V18Z" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="18" cy="16" r="4" fill="currentColor"/>
+            <path d="M10 31C12.5 25.5 16 24 18 24C20 24 23.5 25.5 26 31" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Piknik</span>
+          <span class="brand-sub">Coffee &amp; Bistro</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="#suasana">Suasana</a></li>
+          <li><a href="#agenda">Agenda Musik</a></li>
+          <li><a href="#menu">Menu &amp; Harga</a></li>
+          <li><a href="#reservasi">Reservasi</a></li>
+          <li><a href="#lokasi">Lokasi</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Ganti ke suasana malam">
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+          <span class="theme-label" id="theme-label">Mode Malam</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Ruang kopi pagi hingga bistro malam di jantung Purbalingga.</h1>
+          <p class="hero-lead">
+            Mampir ke Jl. Letkol Isdiman No.63 untuk seduhan kopi dan croissant sejak pukul tujuh pagi, makan siang bistro bersama keluarga, atau menikmati panggung akustik hingga sebelas malam.
+          </p>
+
+          <div class="hours-banner" role="status" aria-live="polite">
+            <span class="status-pill" id="open-status-badge">Buka Setiap Hari</span>
+            <span class="hours-detail" id="open-status-text">07.00 - 23.00 WIB di Purbalingga Wetan</span>
+          </div>
+
+          <div class="hero-cta-group">
+            <a class="btn btn-primary" href="#reservasi">Reservasi Meja</a>
+            <a class="btn btn-secondary" href="#menu">Jelajahi Menu &amp; Harga</a>
+          </div>
+
+          <dl class="hero-facts">
+            <div class="fact-item">
+              <dt>Jam Operasional Baru</dt>
+              <dd>07.00 - 23.00 WIB</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Alamat</dt>
+              <dd>Jl. Letkol Isdiman No.63, Purbalingga</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="arch-photo-frame">
+            <img
+              src="assets/images/hero-morning-patio.jpg"
+              alt="Secangkir cafe latte kuning, croissant, dan kue pisang di meja kayu jati teras Piknik Coffee dengan latar jendela ukir Jawa dan tanaman tropis"
+              width="896"
+              height="1200"
+              fetchpriority="high"
+            >
+            <figcaption class="arch-caption">
+              <strong>Slow Morning di Piknik:</strong> Kopi hangat dan pastry segar disajikan mulai pukul 07.00 WIB di teras kayu teduh.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-section reveal-on-scroll" id="suasana">
+      <div class="container">
+        <div class="section-intro-split">
+          <h2>Dari kopi pagi yang tenang hingga obrolan malam di bawah lampu hangat</h2>
+          <p>
+            Bangunan Piknik memadukan kehangatan kayu jati dan dinding terracotta dengan keteduhan tanaman tropis, sehingga nyaman dipakai bekerja sendiri di pagi hari maupun berkumpul ramai di malam hari.
+          </p>
+        </div>
+
+        <div class="space-collage">
+          <div class="space-photo-main">
+            <img
+              src="assets/images/space-bistro-interior.jpg"
+              alt="Suasana ruang semi-terbuka Piknik Coffee dan Bistro dengan jendela kayu lengkung, lampu gantung hangat, bar kopi, dan teras taman tropis"
+              width="1376"
+              height="768"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="space-story-cards">
+            <article class="time-chapter">
+              <span class="chapter-time">07.00 - 11.00 WIB</span>
+              <h3>Slow Morning &amp; Sudut Kerja</h3>
+              <p>
+                Udara pagi Purbalingga di teras terbuka ditemani kopi susu atau hot latte, croissant hangat, serta koneksi Wi-Fi stabil untuk memulai pekerjaan dan tugas kuliah dengan tenang.
+              </p>
+            </article>
+
+            <article class="time-chapter">
+              <span class="chapter-time">11.00 - 23.00 WIB</span>
+              <h3>Bistro Keluarga &amp; Ruang Kumpul</h3>
+              <p>
+                Pilihan hidangan utama Western dan Nusantara, pizza tipis hangat untuk dibagi bersama teman satu meja, serta ruang duduk dalam ruangan yang sejuk maupun area luar ruangan yang asri.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="facilities-strip">
+          <div class="facilities-illustration">
+            <img
+              src="assets/illustrations/arch-botanical.svg"
+              alt="Ilustrasi jendela lengkung kayu jati dengan dedaunan tropis dan cangkir kopi"
+              width="360"
+              height="420"
+              loading="lazy"
+            >
+          </div>
+          <div class="facilities-content">
+            <h3>Fasilitas ruang yang tersedia untuk pengunjung</h3>
+            <ul class="facilities-list">
+              <li>Pilihan meja dalam ruangan (indoor) yang teduh dan teras taman terbuka (outdoor)</li>
+              <li>Akses internet Wi-Fi untuk bekerja jarak jauh atau mengerjakan tugas</li>
+              <li>Panggung akustik untuk sesi musik harian dan akhir pekan</li>
+              <li>Fasilitas musholla dan toilet bersih di dalam area kafe</li>
+              <li>Area parkir untuk kendaraan roda dua maupun roda empat di Jl. Letkol Isdiman</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="agenda-section reveal-on-scroll" id="agenda">
+      <div class="container">
+        <div class="agenda-header">
+          <div>
+            <h2>Panggung musik rutin &amp; sesi pagi</h2>
+            <p>
+              Pilih suasana waktu berkunjung yang paling pas, lalu klik tombol sesi untuk langsung mengisi jadwal pada formulir reservasi meja.
+            </p>
+          </div>
+          <a class="text-link" href="https://www.instagram.com/piknikcoffeebistro/" target="_blank" rel="noopener noreferrer">
+            Cek pengumuman musisi terbaru di Instagram @piknikcoffeebistro
+          </a>
+        </div>
+
+        <div class="ticket-stack">
+          <article class="session-ticket">
+            <div class="ticket-meta">
+              <span class="ticket-day">Setiap Hari</span>
+              <span class="ticket-clock">07.00 - 11.00 WIB</span>
+            </div>
+            <div class="ticket-body">
+              <h3>Slow Morning at Piknik</h3>
+              <p>Sesi pagi santai dengan seduhan kopi hangat, croissant, dan suasana teras tenang sebelum kota mulai sibuk.</p>
+            </div>
+            <div class="ticket-action">
+              <button type="button" class="btn btn-secondary" data-select-session="slow-morning">
+                Pilih Sesi Pagi untuk Reservasi
+              </button>
+            </div>
+          </article>
+
+          <article class="session-ticket ticket-featured">
+            <div class="ticket-meta">
+              <span class="ticket-day">Malam Hari Kerja</span>
+              <span class="ticket-clock">19.30 - 22.30 WIB</span>
+            </div>
+            <div class="ticket-body">
+              <h3>Weekdays Jamming</h3>
+              <p>Panggung musik akustik hangat selepas jam kerja bersama musisi lokal untuk melepas penat di tengah minggu.</p>
+            </div>
+            <div class="ticket-action">
+              <button type="button" class="btn btn-primary" data-select-session="weekdays-jamming">
+                Reservasi Meja Weekdays Jamming
+              </button>
+            </div>
+          </article>
+
+          <article class="session-ticket">
+            <div class="ticket-meta">
+              <span class="ticket-day">Akhir Pekan &amp; Edisi Khusus</span>
+              <span class="ticket-clock">19.30 - 22.30 WIB</span>
+            </div>
+            <div class="ticket-body">
+              <h3>Sunday &amp; Special Music Session</h3>
+              <p>Penampilan vokal dan musik akustik akhir pekan untuk makan malam santai bersama keluarga atau sahabat.</p>
+            </div>
+            <div class="ticket-action">
+              <button type="button" class="btn btn-secondary" data-select-session="sunday-music">
+                Pilih Sesi Akhir Pekan
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section reveal-on-scroll" id="menu">
+      <div class="container">
+        <div class="menu-header">
+          <div>
+            <h2>Kurasi menu bistro, kopi, dan kudapan</h2>
+            <p>
+              Mulai dari hidangan Western berlapis keju leleh, nasi goreng rempah Nusantara, loyang pizza tipis, hingga es kopi susu gula aren.
+            </p>
+          </div>
+          <p class="price-disclaimer">
+            Kisaran harga mengacu pada katalog publik Piknik Coffee &amp; Bistro dan dapat menyesuaikan pembaruan buku menu di lokasi.
+          </p>
+        </div>
+
+        <div class="menu-controls">
+          <div class="category-tabs" id="menu-category-tabs" role="group" aria-label="Filter kategori menu">
+            <button type="button" class="tab-btn is-active" data-category="all" aria-pressed="true">Semua Menu</button>
+            <button type="button" class="tab-btn" data-category="bistro" aria-pressed="false">Hidangan Utama</button>
+            <button type="button" class="tab-btn" data-category="pizza-burger" aria-pressed="false">Pizza &amp; Burger</button>
+            <button type="button" class="tab-btn" data-category="drinks" aria-pressed="false">Kopi &amp; Minuman</button>
+            <button type="button" class="tab-btn" data-category="snacks" aria-pressed="false">Pagi &amp; Kudapan</button>
+          </div>
+
+          <div class="menu-search-field">
+            <label for="menu-search">Cari menu atau bahan</label>
+            <input
+              id="menu-search"
+              type="search"
+              placeholder="Ketik mis. parmigiana, pizza, kopi susu..."
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <div class="menu-state-box" id="menu-state-loading" role="status" aria-live="polite" hidden>
+          <p>Memuat daftar menu Piknik Coffee &amp; Bistro...</p>
+        </div>
+
+        <div class="menu-state-box" id="menu-state-empty" role="status" aria-live="polite" hidden>
+          <p id="menu-empty-message">Belum ada menu yang cocok dengan kata kunci pencarian tersebut.</p>
+          <button type="button" class="btn btn-secondary" id="menu-reset-btn">Tampilkan Semua Menu</button>
+        </div>
+
+        <div class="menu-state-box menu-state-error" id="menu-state-error" role="alert" hidden>
+          <p>Daftar menu gagal dimuat pada percobaan ini. Silakan muat ulang katalog di bawah.</p>
+          <button type="button" class="btn btn-primary" id="menu-retry-btn">Muat Ulang Daftar Menu</button>
+        </div>
+
+        <div id="menu-content-wrapper">
+          <div id="menu-featured-section">
+            <h3 class="menu-subheading">Sorotan dapur &amp; bar</h3>
+            <div class="featured-menu-grid" id="menu-featured-grid">
+              <article class="featured-dish-card">
+                <img
+                  src="assets/images/menu-parmigiana.jpg"
+                  alt="Sepiring Chicken Parmigiana dengan saus tomat keju leleh dan kentang di atas meja kayu"
+                  width="1200"
+                  height="896"
+                  loading="lazy"
+                >
+                <div class="featured-dish-body">
+                  <div class="dish-top">
+                    <span class="dish-tag">Favorit Bistro</span>
+                    <span class="dish-price">±Rp37.500</span>
+                  </div>
+                  <h4>Chicken Parmigiana</h4>
+                  <p>Dada ayam renyah berlapis saus tomat herba dan keju leleh, disajikan bersama kentang goreng dan sayuran segar.</p>
+                </div>
+              </article>
+
+              <article class="featured-dish-card">
+                <img
+                  src="assets/images/menu-pizza-coffee.jpg"
+                  alt="Smoked Beef Mushroom Pizza di atas papan saji kayu berdampingan dengan es kopi susu"
+                  width="1200"
+                  height="896"
+                  loading="lazy"
+                >
+                <div class="featured-dish-body">
+                  <div class="dish-top">
+                    <span class="dish-tag">Teman Kumpul</span>
+                    <span class="dish-price">Rp30.000 - Rp34.000</span>
+                  </div>
+                  <h4>Smoked Beef Mushroom Pizza</h4>
+                  <p>Adonan tipis hangat dengan irisan daging sapi asap, jamur kancing, dan lelehan mozzarella untuk dibagi bersama.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="menu-ledger-section">
+            <h3 class="menu-subheading">Daftar pilihan menu &amp; kisaran harga</h3>
+            <ul class="menu-ledger-list" id="menu-list">
+              <li class="menu-ledger-item">
+                <div>
+                  <h4>Chicken Katsu Melted Cheese</h4>
+                  <p>Ayam katsu goreng keemasan disiram saus keju gurih hangat dan pendamping nasi atau kentang.</p>
+                </div>
+                <span class="ledger-price">±Rp33.500</span>
+              </li>
+              <li class="menu-ledger-item">
+                <div>
+                  <h4>Kopi Susu Nusantara Signature</h4>
+                  <p>Perpaduan espresso sangrai medium, susu segar dingin, dan manis legit gula aren lokal.</p>
+                </div>
+                <span class="ledger-price">Rp18.000 - Rp24.000</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-location-section reveal-on-scroll">
+      <div class="container booking-location-grid">
+        <div class="reservation-panel" id="reservasi">
+          <h2>Siapkan reservasi meja atau cek rute lokasi</h2>
+          <p class="panel-intro">
+            Isi rencana kedatangan Anda untuk membuat format pesan reservasi meja yang rapi, siap disalin atau diteruskan langsung ke admin Piknik Coffee &amp; Bistro.
+          </p>
+
+          <h3>Formulir reservasi meja</h3>
+          <form id="reservation-form" novalidate>
+            <div class="form-field">
+              <label for="res-name">Nama pemesan</label>
+              <input id="res-name" name="name" type="text" autocomplete="name" placeholder="Nama lengkap Anda" required>
+              <p class="field-error" id="err-res-name" role="alert" hidden></p>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="res-date">Tanggal kedatangan</label>
+                <input id="res-date" name="date" type="date" required>
+                <p class="field-error" id="err-res-date" role="alert" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="res-time">Jam tiba (07:00 - 22:00 WIB)</label>
+                <input id="res-time" name="time" type="time" min="07:00" max="22:00" value="19:30" required>
+                <p class="field-error" id="err-res-time" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="res-guests">Jumlah tamu (orang)</label>
+                <input id="res-guests" name="guests" type="number" min="1" max="30" value="2" inputmode="numeric" required>
+                <p class="field-error" id="err-res-guests" role="alert" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="res-area">Pilihan area duduk</label>
+                <select id="res-area" name="area">
+                  <option value="Outdoor Taman Tropis">Outdoor Taman Tropis</option>
+                  <option value="Indoor Bistro Sejuk">Indoor Bistro Sejuk</option>
+                  <option value="Teras Kayu Depan">Teras Kayu Depan</option>
+                  <option value="Menyesuaikan Ketersediaan">Menyesuaikan Ketersediaan</option>
+                </select>
+                <p class="field-error" id="err-res-area" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="res-agenda">Sesi kunjungan</label>
+              <select id="res-agenda" name="agenda">
+                <option value="Kunjungan Reguler">Kunjungan Reguler</option>
+                <option value="Slow Morning (07.00 - 11.00 WIB)">Slow Morning (07.00 - 11.00 WIB)</option>
+                <option value="Weekdays Jamming">Weekdays Jamming</option>
+                <option value="Sunday Music Session">Sunday Music Session</option>
+                <option value="Acara Kumpul Keluarga / Komunitas">Acara Kumpul Keluarga / Komunitas</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="res-notes">Catatan tambahan (opsional)</label>
+              <textarea id="res-notes" name="notes" rows="2" placeholder="Contoh: butuh kursi anak, dekat panggung musik, atau dekat stopkontak..."></textarea>
+            </div>
+
+            <details class="demo-wa-details">
+              <summary>Pengaturan Demo Presentasi: Nomor WhatsApp Tujuan</summary>
+              <div class="demo-wa-inner">
+                <label for="res-demo-wa">Nomor WhatsApp tujuan uji kirim (opsional)</label>
+                <input id="res-demo-wa" name="demoWa" type="tel" inputmode="tel" placeholder="Contoh: 081234567890">
+                <p class="demo-wa-help">
+                  Kosongkan bila ingin mengarahkan ke kanal Linktree resmi. Saat presentasi ke manajemen Piknik, isi nomor ponsel admin untuk memperagakan pembukaan chat WhatsApp otomatis.
+                </p>
+                <p class="field-error" id="err-res-demoWa" role="alert" hidden></p>
+              </div>
+            </details>
+
+            <button type="submit" class="btn btn-primary btn-block" id="submit-reservation-btn">
+              Buat Ringkasan Reservasi Meja
+            </button>
+          </form>
+        </div>
+
+        <aside class="location-panel" id="lokasi" aria-label="Lokasi dan Peta Piknik Coffee">
+          <h3>Alamat &amp; peta lokasi</h3>
+          <address class="address-card">
+            <strong>Piknik Coffee &amp; Bistro</strong><br>
+            Jl. Letkol Isdiman No.63, Purbalingga Wetan,<br>
+            Kec. Purbalingga, Kabupaten Purbalingga, Jawa Tengah<br>
+            <span class="address-hours">Buka setiap hari: 07.00 - 23.00 WIB</span>
+          </address>
+
+          <div class="map-frame-box" id="map-embed-container">
+            <div class="map-preview-card" id="map-preview-card">
+              <img
+                src="assets/illustrations/map-purbalingga.svg"
+                alt="Denah jalan menuju Piknik Coffee dan Bistro di Jl. Letkol Isdiman No.63 Purbalingga Wetan"
+                width="640"
+                height="380"
+                loading="lazy"
+              >
+              <div class="map-preview-overlay">
+                <button type="button" class="btn btn-primary" id="load-map-btn">
+                  Muat Peta Interaktif di Halaman Ini
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="location-links">
+            <a
+              class="btn btn-secondary"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Piknik+Coffee+Jl.+Letkol+Isdiman+No.63+Purbalingga"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Buka Rute di Google Maps
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://linktr.ee/piknikcoffeebistro"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Buka Linktree Resmi
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="reservation-dialog" id="reservation-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="dialog-title">Ringkasan reservasi meja Anda</h2>
+        <button type="button" class="dialog-close-icon" id="close-dialog-top" aria-label="Tutup jendela ringkasan">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <p class="dialog-desc">
+        Salin teks pesan di bawah ini atau lanjutkan ke kanal reservasi resmi Piknik Coffee &amp; Bistro:
+      </p>
+      <pre class="summary-pre" id="dialog-summary-text"></pre>
+      <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-primary" id="copy-summary-btn">Salin Teks Reservasi</button>
+        <a
+          class="btn btn-secondary"
+          id="wa-direct-link"
+          href="https://linktr.ee/piknikcoffeebistro"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >
+          Kirim ke WhatsApp Tujuan Demo
+        </a>
+        <a
+          class="btn btn-secondary"
+          id="linktree-fallback-link"
+          href="https://linktr.ee/piknikcoffeebistro"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Teruskan via Linktree Resmi
+        </a>
+        <button type="button" class="btn btn-ghost" id="close-dialog-btn">Tutup</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <h2 class="footer-heading">Piknik Coffee &amp; Bistro</h2>
+        <p>
+          Tempat singgah dari kopi pagi pukul 07.00 WIB hingga musik akustik dan santap malam pukul 23.00 WIB di Jl. Letkol Isdiman No.63, Purbalingga.
+        </p>
+      </div>
+
+      <div class="footer-channels">
+        <h3>Kanal resmi</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/piknikcoffeebistro/" target="_blank" rel="noopener noreferrer">Instagram @piknikcoffeebistro</a></li>
+          <li><a href="https://linktr.ee/piknikcoffeebistro" target="_blank" rel="noopener noreferrer">linktr.ee/piknikcoffeebistro</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Piknik+Coffee+Jl.+Letkol+Isdiman+No.63+Purbalingga" target="_blank" rel="noopener noreferrer">Jl. Letkol Isdiman No.63, Purbalingga Wetan</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-note">
+      <p>
+        Catatan Prototipe: Halaman ini dirancang sebagai konsep situs web resmi untuk ditawarkan kepada manajemen Piknik Coffee &amp; Bistro. Berkas logo vektor resmi serta tautan nomor WhatsApp admin langsung siap dihubungkan begitu disetujui pemilik.
+      </p>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Navigasi Cepat Ponsel">
+    <a class="mobile-nav-item" href="#suasana">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 21h18M5 21V9a7 7 0 0 1 14 0v12"/>
+      </svg>
+      <span>Suasana</span>
+    </a>
+    <a class="mobile-nav-item" href="#agenda">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+      <span>Musik</span>
+    </a>
+    <a class="mobile-nav-item" href="#menu">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+        <path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+      </svg>
+      <span>Menu</span>
+    </a>
+    <a class="mobile-nav-item" href="#reservasi">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="2"/>
+        <path d="M16 2v4M8 2v4M3 10h18"/>
+      </svg>
+      <span>Reservasi</span>
+    </a>
+  </nav>
+</body>
+</html>
