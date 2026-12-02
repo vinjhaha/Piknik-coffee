@@ -89,30 +89,37 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: 'Fraunces', Georgia, serif;
-  line-height: 1.2;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.18;
   margin-top: 0;
   color: var(--text);
-  letter-spacing: -0.015em;
 }
 
 h1 {
-  font-size: clamp(2rem, 4.4vw, 3.35rem);
+  font-size: clamp(2rem, 4.3vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
   margin-bottom: 1rem;
 }
 
 h2 {
-  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  font-size: clamp(1.55rem, 2.9vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
   margin-bottom: 0.75rem;
 }
 
 h3 {
-  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-size: clamp(1.18rem, 1.9vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.018em;
   margin-bottom: 0.5rem;
 }
 
 h4 {
-  font-size: 1.12rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.012em;
   margin-bottom: 0.35rem;
 }
 
@@ -208,9 +215,9 @@ textarea:disabled,
 }
 
 .brand-name {
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 .brand-sub {
@@ -495,19 +502,6 @@ textarea:disabled,
 }
 
 /* Space / Suasana Section */
-.section-kicker {
-  display: inline-block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  padding: 0.28rem 0.65rem;
-  background-color: var(--surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  margin-bottom: 0.65rem;
-}
-
 .framed-lead-copy {
   background-color: var(--surface-elevated);
   border: 1.5px solid var(--border);
@@ -575,30 +569,51 @@ textarea:disabled,
   color: var(--text-muted);
 }
 
-.facilities-strip {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  align-items: center;
+.facilities-panel {
   background-color: var(--surface-elevated);
   border: 1.5px solid var(--border);
   border-radius: 20px;
-  padding: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.35rem, 3vw, 2.1rem);
 }
 
-.facilities-illustration {
-  max-width: 190px;
-  margin-inline: auto;
+.facilities-panel-header {
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.facilities-list {
-  margin: 0.75rem 0 0;
-  padding-left: 1.25rem;
+.facilities-panel-header p {
+  margin-bottom: 0;
   color: var(--text-muted);
+  font-size: 0.95rem;
 }
 
-.facilities-list li {
-  margin-bottom: 0.45rem;
+.facility-spec-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.facility-spec-item {
+  padding: 1rem 1.1rem;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.facility-spec-item dt {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.28rem;
+}
+
+.facility-spec-item dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
 }
 
 /* Agenda / Music Session Section */
@@ -674,9 +689,9 @@ textarea:disabled,
 }
 
 .ticket-clock {
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--text);
 }
 
@@ -969,21 +984,8 @@ textarea {
 
 .showcase-copy-block h2 {
   color: var(--band-text);
-  font-size: clamp(1.75rem, 3.3vw, 2.65rem);
+  font-size: clamp(1.75rem, 3.3vw, 2.6rem);
   margin-bottom: 0.85rem;
-}
-
-.band-kicker {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--band-text);
-  background-color: rgba(255, 248, 240, 0.1);
-  border: 1px solid rgba(255, 248, 240, 0.28);
-  border-radius: 999px;
-  padding: 0.35rem 0.85rem;
-  margin-bottom: 1rem;
 }
 
 .band-lead {
@@ -1557,8 +1559,8 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .facilities-strip {
-    grid-template-columns: 180px 1fr;
+  .facility-spec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .featured-menu-grid {
@@ -1643,6 +1645,10 @@ textarea {
   }
 
   .featured-menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .facility-spec-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 

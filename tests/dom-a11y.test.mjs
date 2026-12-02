@@ -128,6 +128,10 @@ test('index.html meets semantic, navigation, label, media, and copy hygiene gate
   const themeBtnMatch = html.match(/<button\b[^>]*\bid="theme-toggle"[^>]*>/i);
   assert.ok(themeBtnMatch, 'Missing #theme-toggle');
   assert.doesNotMatch(themeBtnMatch[0], /\baria-label=/i, '#theme-toggle must rely on its visible label for WCAG 2.5.3');
+
+  assert.doesNotMatch(html, /section-kicker|band-kicker|01\s*\/|02\s*\/|03\s*\//i, 'No numbered eyebrow slop bars above headings');
+  assert.doesNotMatch(html, /arch-botanical\.svg/i, 'Facilities section must not use cartoon botanical symbol');
+  assert.match(html, /class="facility-spec-grid"/i, 'Facilities section must use structured specification grid');
 });
 
 test('css/styles.css enforces pointer cursors, focus-visible, reduced-motion, and 3-stage responsive layout', () => {
@@ -166,4 +170,5 @@ test('css/styles.css enforces pointer cursors, focus-visible, reduced-motion, an
     /\.input-shell\b/,
     'css/styles.css must define tactile .input-shell wrappers for text inputs'
   );
+  assert.doesNotMatch(css, /Fraunces/i, 'Headings must use clean modern sans instead of Fraunces swash serif');
 });

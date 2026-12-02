@@ -49,8 +49,8 @@ Membaca halaman ini sebagai: landing page hospitality & bistro lokal untuk pengu
 - `--border`: `#967F70` (Garis batas malam; kontras >= 3.5:1 terhadap `--bg`, `--input-bg`, dan `--surface-elevated`)
 
 ## Tipografi & Skala
-- **Judul & Angka Editorial:** `Fraunces`, fallback `Georgia, serif`.
-- **Teks Isi, Harga, & Kontrol UI:** `Plus Jakarta Sans`, fallback `'Segoe UI', system-ui, sans-serif`.
+- **Judul & Subjudul (`h1` s.d. `h4`):** `Plus Jakarta Sans` (`700` & `800`, `letter-spacing: -0.025em`), fallback `'Segoe UI', system-ui, sans-serif` agar karakter huruf dan tanda `&` tampil tegas, bersih, dan modern di layar ponsel.
+- **Teks Isi, Harga, & Kontrol UI:** `Plus Jakarta Sans` (`400`, `500`, `600`), fallback `'Segoe UI', system-ui, sans-serif`.
 - **Skala Fluid:** Menggunakan `clamp()` agar ukuran judul dan spasi beradaptasi mulus dari layar ponsel 360px, tablet 768px, hingga desktop 1280px tanpa teks raksasa di layar sempit.
 
 ## Motif Identitas (Identity Motif)
@@ -58,11 +58,11 @@ Membaca halaman ini sebagai: landing page hospitality & bistro lokal untuk pengu
 
 ## Alasan Satu Baris untuk Setiap Keputusan Desain (R-31)
 - **Warna:** Palet krem pasir, kayu jati, hijau tropis, dan aksen tunggal terracotta diambil langsung dari warna poster *Music Session* dan elemen arsitektur di feed Instagram `@piknikcoffeebistro`.
-- **Tipografi:** *Fraunces* menghadirkan lekuk serif hangat khas bistro santai, sedangkan *Plus Jakarta Sans* menjaga keterbacaan nama menu, nominal Rupiah, dan input formulir di layar ponsel.
-- **Tata Letak:** Urutan bagian disusun mengikuti keputusan nyata calon pengunjung (cek jam buka & suasana, lihat jadwal live music, pilih menu & kisaran harga, lalu pesan meja atau buka peta).
+- **Tipografi:** *Plus Jakarta Sans* dengan bobot tebal (`700`/`800`) dan jarak huruf rapat pada judul menjaga ketegasan bentuk huruf serta karakter `&` yang bersih, berpadu serasi dengan bobot reguler pada harga dan formulir di layar ponsel.
+- **Tata Letak:** Urutan bagian disusun mengikuti keputusan nyata calon pengunjung (cek jam buka & suasana, lihat jadwal live music, pilih menu & kisaran harga, lalu pesan meja atau buka peta) tanpa bar nomor *eyebrow* dekoratif di atas judul.
 - **Spasi:** Skala spasi proporsional berbasis `clamp()` memisahkan antarbagian secara struktural di desktop sekaligus mencegah ruang kosong memanjang berlebihan saat digulir di HP.
-- **Kartu & Variasi Komposisi:** Kartu bergambar hanya diberikan pada 3 menu unggulan agar menonjol sebagai titik fokus, sedangkan menu lainnya disajikan dalam daftar dua kolom yang ringkas dipindai.
-- **Ilustrasi & Ikon:** Ilustrasi SVG jendela lengkung kayu dan daun tropis memperkuat identitas lokal nama "Piknik", dan setiap ikon fungsional selalu berpasangan dengan label teks yang jelas.
+- **Kartu & Variasi Komposisi:** Kartu bergambar hanya diberikan pada 3 menu unggulan agar menonjol sebagai titik fokus, daftar fasilitas ruang disusun dalam kisi spesifikasi arsitektural dua kolom yang rapi tanpa simbol/kartun, sedangkan menu lainnya disajikan dalam daftar dua kolom yang ringkas dipindai.
+- **Ilustrasi & Ikon:** Denah vektor lokal memandu lokasi Jl. Letkol Isdiman No.63 sebelum peta interaktif dimuat, dan ikon fungsional hanya dipakai pada kontrol navigasi serta input formulir.
 - **Tekstur Latar (R-07):** Garis vertikal bilah kayu (*fluted wood slats*) pada pita seksi utama meniru pagar bilah terracotta dan kisi kayu jati di foto teras asli `@piknikcoffeebistro`, sedangkan serat kertas halus serta siluet lengkung tipis pada bidang krem memberi kesan buku menu bistro cetak yang hangat.
 - **Kolom Input & Pilihan Taktil (R-14):** Kolom input teks dibingkai dalam wadah cekung berikon dengan kartu pilih area duduk, penghitung jumlah tamu bertombol +/-, dan chip menu pilihan agar pengisian reservasi di ponsel terasa cepat dan tidak seperti formulir kantor yang kaku.
 - **Mode Pagi & Malam:** Toggle suasana disediakan karena Piknik Coffee & Bistro menghidupi dua suasana berbeda setiap hari, mulai dari *Slow Morning* jam 07.00 WIB hingga *Music Session* malam pukul 23.00 WIB.

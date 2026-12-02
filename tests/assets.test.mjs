@@ -15,7 +15,6 @@ test('all local photography and SVG illustration assets exist and are non-empty'
     'assets/images/space-bistro-interior.jpg',
     'assets/images/menu-parmigiana.jpg',
     'assets/images/menu-pizza-coffee.jpg',
-    'assets/illustrations/arch-botanical.svg',
     'assets/illustrations/map-purbalingga.svg',
   ];
   for (const file of required) {
