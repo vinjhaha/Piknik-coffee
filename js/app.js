@@ -63,8 +63,13 @@
     var rootEl = doc.documentElement;
     var now = opts.now || new Date();
 
+    function isReducedMotion() {
+      return Boolean(
+        win && win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+    }
+
     var themeToggle = doc.getElementById('theme-toggle');
-    var themeLabel = doc.getElementById('theme-label');
     var themeIcon = doc.getElementById('theme-icon');
 
     function applyTheme(mode) {
@@ -73,13 +78,6 @@
       rootEl.setAttribute('data-theme', resolved);
       if (themeToggle) {
         themeToggle.setAttribute('aria-pressed', isNight ? 'true' : 'false');
-        themeToggle.setAttribute(
-          'aria-label',
-          isNight ? 'Kembali ke suasana pagi' : 'Ganti ke suasana malam'
-        );
-      }
-      if (themeLabel) {
-        themeLabel.textContent = isNight ? 'Mode Pagi' : 'Mode Malam';
       }
       if (themeIcon) {
         themeIcon.innerHTML = isNight ? SUN_SVG : MOON_SVG;
@@ -123,6 +121,7 @@
     var contentWrapper = doc.getElementById('menu-content-wrapper');
     var featuredSection = doc.getElementById('menu-featured-section');
     var featuredGrid = doc.getElementById('menu-featured-grid');
+    var ledgerSection = doc.getElementById('menu-ledger-section');
     var menuList = doc.getElementById('menu-list');
 
     var activeCategory = 'all';
@@ -210,21 +209,25 @@
         }
       }
 
-      var ledgerItems = regular.length > 0 ? regular : featured;
+      if (ledgerSection) {
+        ledgerSection.hidden = regular.length === 0;
+      }
       if (menuList) {
-        menuList.innerHTML = ledgerItems
-          .map(function (item) {
-            return (
-              '<li class="menu-ledger-item">' +
-              '<div>' +
-              '<h4>' + escapeHtml(item.name) + '</h4>' +
-              '<p>' + escapeHtml(item.description) + '</p>' +
-              '</div>' +
-              '<span class="ledger-price">' + escapeHtml(item.priceRange) + '</span>' +
-              '</li>'
-            );
-          })
-          .join('');
+        menuList.innerHTML = regular.length > 0
+          ? regular
+              .map(function (item) {
+                return (
+                  '<li class="menu-ledger-item">' +
+                  '<div>' +
+                  '<h4>' + escapeHtml(item.name) + '</h4>' +
+                  '<p>' + escapeHtml(item.description) + '</p>' +
+                  '</div>' +
+                  '<span class="ledger-price">' + escapeHtml(item.priceRange) + '</span>' +
+                  '</li>'
+                );
+              })
+              .join('')
+          : '';
       }
 
       setMenuUiState('ready');
@@ -319,7 +322,10 @@
             if (resTime) resTime.value = found.defaultTime;
           }
           if (resSection && typeof resSection.scrollIntoView === 'function') {
-            resSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            resSection.scrollIntoView({
+              behavior: isReducedMotion() ? 'auto' : 'smooth',
+              block: 'start'
+            });
           }
           if (resName) resName.focus();
         });
@@ -445,22 +451,41 @@
     if (copyBtn) {
       copyBtn.addEventListener('click', function () {
         var textToCopy = summaryPre ? summaryPre.textContent : '';
+        function showCopyResult(msg) {
+          if (copyFeedback) {
+            copyFeedback.textContent = msg;
+            copyFeedback.hidden = false;
+          }
+        }
         if (win && win.navigator && win.navigator.clipboard && win.navigator.clipboard.writeText) {
           win.navigator.clipboard.writeText(textToCopy).then(
             function () {
-              if (copyFeedback) {
-                copyFeedback.textContent = 'Teks reservasi berhasil disalin ke papan klip.';
-                copyFeedback.hidden = false;
-              }
+              showCopyResult('Teks reservasi berhasil disalin ke papan klip.');
             },
             function () {
-              if (copyFeedback) {
-                copyFeedback.textContent = 'Silakan blok dan salin teks ringkasan di atas secara manual.';
-                copyFeedback.hidden = false;
-              }
+              showCopyResult('Silakan blok dan salin teks ringkasan di atas secara manual.');
             }
           );
+          return;
         }
+        var copiedFallback = false;
+        if (doc && typeof doc.createElement === 'function' && typeof doc.execCommand === 'function' && doc.body) {
+          try {
+            var tempArea = doc.createElement('textarea');
+            tempArea.value = textToCopy;
+            doc.body.appendChild(tempArea);
+            tempArea.select();
+            copiedFallback = Boolean(doc.execCommand('copy'));
+            doc.body.removeChild(tempArea);
+          } catch (_) {
+            copiedFallback = false;
+          }
+        }
+        showCopyResult(
+          copiedFallback
+            ? 'Teks reservasi berhasil disalin ke papan klip.'
+            : 'Silakan blok dan salin teks ringkasan di atas secara manual.'
+        );
       });
     }
 
@@ -477,21 +502,60 @@
 
     // Delay third-party map embed until explicit user click to avoid initial network and layout cost.
     var loadMapBtn = doc.getElementById('load-map-btn');
-    var mapContainer = doc.getElementById('map-embed-container');
-    if (loadMapBtn && mapContainer) {
+    var mapPreviewCard = doc.getElementById('map-preview-card');
+    var mapLiveWrapper = doc.getElementById('map-live-wrapper');
+    var mapIframeSlot = doc.getElementById('map-iframe-slot');
+    var mapStatusNote = doc.getElementById('map-status-note');
+    var showSvgMapBtn = doc.getElementById('show-svg-map-btn');
+    var mapIframeMounted = false;
+
+    if (loadMapBtn && mapPreviewCard && mapLiveWrapper && mapIframeSlot) {
       loadMapBtn.addEventListener('click', function () {
-        mapContainer.innerHTML =
-          '<iframe class="map-embed-iframe" ' +
-          'title="Peta Interaktif Lokasi Piknik Coffee dan Bistro Purbalingga" ' +
-          'width="640" height="380" loading="lazy" ' +
-          'referrerpolicy="no-referrer-when-downgrade" ' +
-          'src="https://maps.google.com/maps?q=Jl.+Letkol+Isdiman+No.63,+Purbalingga+Wetan,+Purbalingga&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed">' +
-          '</iframe>';
+        if (win && win.navigator && win.navigator.onLine === false) {
+          mapPreviewCard.hidden = false;
+          mapLiveWrapper.hidden = true;
+          if (mapStatusNote) {
+            mapStatusNote.textContent =
+              'Perangkat sedang luring (tanpa koneksi internet). Denah ilustrasi lokal tetap ditampilkan di atas.';
+            mapStatusNote.hidden = false;
+          }
+          return;
+        }
+
+        mapPreviewCard.hidden = true;
+        mapLiveWrapper.hidden = false;
+        if (mapStatusNote) {
+          mapStatusNote.textContent =
+            'Menampilkan peta interaktif Jl. Letkol Isdiman No.63. Gunakan tombol Tampilkan Denah Ilustrasi bila peta eksternal terblokir.';
+          mapStatusNote.hidden = false;
+        }
+        if (!mapIframeMounted) {
+          mapIframeSlot.innerHTML =
+            '<iframe class="map-embed-iframe" ' +
+            'title="Peta Interaktif Lokasi Piknik Coffee dan Bistro Purbalingga" ' +
+            'width="640" height="380" loading="lazy" ' +
+            'referrerpolicy="no-referrer-when-downgrade" ' +
+            'src="https://maps.google.com/maps?q=Jl.+Letkol+Isdiman+No.63,+Purbalingga+Wetan,+Purbalingga&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed">' +
+            '</iframe>';
+          mapIframeMounted = true;
+        }
+        if (showSvgMapBtn) showSvgMapBtn.focus();
       });
     }
 
-    var reducedMotion =
-      win && win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (showSvgMapBtn && mapPreviewCard && mapLiveWrapper) {
+      showSvgMapBtn.addEventListener('click', function () {
+        mapLiveWrapper.hidden = true;
+        mapPreviewCard.hidden = false;
+        if (mapStatusNote) {
+          mapStatusNote.textContent = '';
+          mapStatusNote.hidden = true;
+        }
+        if (loadMapBtn) loadMapBtn.focus();
+      });
+    }
+
+    var reducedMotion = isReducedMotion();
     var revealNodes = doc.querySelectorAll('.reveal-on-scroll');
     if (!reducedMotion && win && 'IntersectionObserver' in win && revealNodes.length > 0) {
       rootEl.classList.add('js-ready');

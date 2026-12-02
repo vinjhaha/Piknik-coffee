@@ -112,6 +112,17 @@ test('index.html meets semantic, navigation, label, media, and copy hygiene gate
     assert.ok(idMatch, `<${tagName}> is missing an id`);
     assert.ok(labelFors.has(idMatch[1]), `<${tagName} id="${idMatch[1]}"> has no matching <label for>`);
   }
+
+  for (const fieldKey of ['name', 'date', 'time', 'guests', 'area', 'demoWa']) {
+    const inputId = fieldKey === 'demoWa' ? 'res-demo-wa' : `res-${fieldKey}`;
+    const errId = `err-res-${fieldKey}`;
+    const inputRegex = new RegExp(`<[^>]*\\bid="${inputId}"[^>]*\\baria-describedby="[^"]*\\b${errId}\\b[^"]*"`, 'i');
+    assert.match(html, inputRegex, `#${inputId} must reference #${errId} in aria-describedby`);
+  }
+
+  const themeBtnMatch = html.match(/<button\b[^>]*\bid="theme-toggle"[^>]*>/i);
+  assert.ok(themeBtnMatch, 'Missing #theme-toggle');
+  assert.doesNotMatch(themeBtnMatch[0], /\baria-label=/i, '#theme-toggle must rely on its visible label for WCAG 2.5.3');
 });
 
 test('css/styles.css enforces pointer cursors, focus-visible, reduced-motion, and 3-stage responsive layout', () => {
@@ -130,4 +141,14 @@ test('css/styles.css enforces pointer cursors, focus-visible, reduced-motion, an
     'Desktop header nav must wait until >=900px where all 5 Indonesian links fit on one row'
   );
   assert.match(css, /\.nav-list a\s*\{[\s\S]*?white-space:\s*nowrap;/, 'Nav links must not wrap mid-phrase');
+  assert.match(
+    css,
+    /\.demo-wa-details summary\s*\{[\s\S]*?min-height:\s*4[4-9]px;/,
+    '.demo-wa-details summary must meet >=44px touch target minimum'
+  );
+  assert.match(
+    css,
+    /\.demo-wa-details summary::after/,
+    '.demo-wa-details summary must display an explicit disclosure indicator'
+  );
 });

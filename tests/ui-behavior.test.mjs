@@ -57,7 +57,7 @@ function createMockElement(tagName, id = '', attrs = {}) {
       return { prevented };
     },
     focus() { this.focused = true; },
-    scrollIntoView() { this.scrolled = true; },
+    scrollIntoView(opts) { this.scrolled = true; this.lastScrollOpts = opts; },
     showModal() { this.open = true; this.hidden = false; },
     close() { this.open = false; this.dispatch('close'); },
   };
@@ -92,6 +92,7 @@ function createHarness(customOptions = {}) {
   register('div', 'menu-content-wrapper');
   register('div', 'menu-featured-section');
   register('div', 'menu-featured-grid');
+  register('div', 'menu-ledger-section');
   register('ul', 'menu-list');
 
   const sessionBtnSunday = createMockElement('button', '', { dataset: { selectSession: 'sunday-music' } });
@@ -124,6 +125,10 @@ function createHarness(customOptions = {}) {
   register('div', 'map-embed-container');
   register('div', 'map-preview-card');
   register('button', 'load-map-btn');
+  register('div', 'map-live-wrapper', { hidden: true });
+  register('div', 'map-iframe-slot');
+  register('p', 'map-status-note', { hidden: true });
+  register('button', 'show-svg-map-btn');
 
   const storage = new Map();
   let clipboardText = '';
@@ -257,8 +262,77 @@ test('map container keeps static SVG preview until load-map-btn is clicked (Revi
   const h = createHarness();
   initPiknikApp(h.doc, h.win);
 
-  assert.equal(h.byId['map-embed-container'].innerHTML, '');
+  assert.equal(h.byId['map-iframe-slot'].innerHTML, '');
+  assert.equal(h.byId['map-preview-card'].hidden, false);
+
   h.byId['load-map-btn'].dispatch('click');
-  assert.match(h.byId['map-embed-container'].innerHTML, /<iframe\b[^>]*title="[^"]*Piknik Coffee/i);
-  assert.match(h.byId['map-embed-container'].innerHTML, /\bwidth="640"\s+height="380"/i);
+  assert.equal(h.byId['map-preview-card'].hidden, true);
+  assert.equal(h.byId['map-live-wrapper'].hidden, false);
+  assert.match(h.byId['map-iframe-slot'].innerHTML, /<iframe\b[^>]*title="[^"]*Piknik Coffee/i);
+  assert.match(h.byId['map-iframe-slot'].innerHTML, /\bwidth="640"\s+height="380"/i);
+  assert.equal(h.byId['show-svg-map-btn'].focused, true);
+
+  // Restoring local SVG map hides live iframe wrapper and returns focus to #load-map-btn
+  h.byId['show-svg-map-btn'].dispatch('click');
+  assert.equal(h.byId['map-preview-card'].hidden, false);
+  assert.equal(h.byId['map-live-wrapper'].hidden, true);
+  assert.equal(h.byId['load-map-btn'].focused, true);
+});
+
+test('map load when offline preserves local SVG preview and displays offline notice', () => {
+  const { initPiknikApp } = require('../js/app.js');
+  const h = createHarness({ win: { navigator: { onLine: false } } });
+  initPiknikApp(h.doc, h.win);
+
+  h.byId['load-map-btn'].dispatch('click');
+  assert.equal(h.byId['map-preview-card'].hidden, false);
+  assert.equal(h.byId['map-status-note'].hidden, false);
+  assert.match(h.byId['map-status-note'].textContent, /luring|offline|koneksi/i);
+});
+
+test('featured-only search query renders dish once and hides empty ledger section', () => {
+  const { initPiknikApp } = require('../js/app.js');
+  const h = createHarness();
+  initPiknikApp(h.doc, h.win);
+
+  h.byId['menu-search'].value = '  kopi susu  ';
+  h.byId['menu-search'].dispatch('input');
+
+  assert.equal(h.byId['menu-featured-section'].hidden, false);
+  assert.match(h.byId['menu-featured-grid'].innerHTML, /Kopi Susu Nusantara Signature/);
+  assert.equal(h.byId['menu-ledger-section'].hidden, true);
+  assert.equal(h.byId['menu-list'].innerHTML, '');
+});
+
+test('copy summary button shows manual-copy feedback when navigator.clipboard is unavailable', () => {
+  const { initPiknikApp } = require('../js/app.js');
+  const h = createHarness({ win: { navigator: {} } });
+  initPiknikApp(h.doc, h.win, { now: new Date('2026-12-02T03:00:00Z') });
+
+  h.byId['res-name'].value = 'Sari';
+  h.byId['res-date'].value = '2026-12-05';
+  h.byId['res-time'].value = '19:00';
+  h.byId['res-guests'].value = '2';
+  h.byId['reservation-form'].dispatch('submit');
+
+  h.byId['copy-summary-btn'].dispatch('click');
+  assert.equal(h.byId['copy-feedback'].hidden, false);
+  assert.match(h.byId['copy-feedback'].textContent, /salin/i);
+});
+
+test('session quick-select respects prefers-reduced-motion: reduce and theme-toggle preserves WCAG 2.5.3 label', () => {
+  const { initPiknikApp } = require('../js/app.js');
+  const h = createHarness({
+    win: {
+      matchMedia: (q) => ({ matches: q.includes('prefers-reduced-motion') }),
+    },
+  });
+  initPiknikApp(h.doc, h.win);
+
+  h.sessionBtnSunday.dispatch('click');
+  assert.deepEqual(h.byId['reservasi'].lastScrollOpts, { behavior: 'auto', block: 'start' });
+
+  h.byId['theme-toggle'].dispatch('click');
+  assert.equal(h.byId['theme-toggle'].getAttribute('aria-label'), null);
+  assert.equal(h.byId['theme-toggle'].getAttribute('aria-pressed'), 'true');
 });

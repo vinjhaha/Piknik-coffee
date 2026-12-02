@@ -42,7 +42,7 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Ganti ke suasana malam">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
           <span class="theme-icon" id="theme-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
@@ -321,7 +321,7 @@
             </div>
           </div>
 
-          <div class="menu-ledger-section">
+          <div class="menu-ledger-section" id="menu-ledger-section">
             <h3 class="menu-subheading">Daftar pilihan menu &amp; kisaran harga</h3>
             <ul class="menu-ledger-list" id="menu-list">
               <li class="menu-ledger-item">
@@ -356,20 +356,20 @@
           <form id="reservation-form" novalidate>
             <div class="form-field">
               <label for="res-name">Nama pemesan</label>
-              <input id="res-name" name="name" type="text" autocomplete="name" placeholder="Nama lengkap Anda" required>
+              <input id="res-name" name="name" type="text" autocomplete="name" placeholder="Nama lengkap Anda" aria-describedby="err-res-name" required>
               <p class="field-error" id="err-res-name" role="alert" hidden></p>
             </div>
 
             <div class="form-row-2">
               <div class="form-field">
                 <label for="res-date">Tanggal kedatangan</label>
-                <input id="res-date" name="date" type="date" required>
+                <input id="res-date" name="date" type="date" aria-describedby="err-res-date" required>
                 <p class="field-error" id="err-res-date" role="alert" hidden></p>
               </div>
 
               <div class="form-field">
                 <label for="res-time">Jam tiba (07:00 - 22:00 WIB)</label>
-                <input id="res-time" name="time" type="time" min="07:00" max="22:00" value="19:30" required>
+                <input id="res-time" name="time" type="time" min="07:00" max="22:00" value="19:30" aria-describedby="err-res-time" required>
                 <p class="field-error" id="err-res-time" role="alert" hidden></p>
               </div>
             </div>
@@ -377,13 +377,13 @@
             <div class="form-row-2">
               <div class="form-field">
                 <label for="res-guests">Jumlah tamu (orang)</label>
-                <input id="res-guests" name="guests" type="number" min="1" max="30" value="2" inputmode="numeric" required>
+                <input id="res-guests" name="guests" type="number" min="1" max="30" value="2" inputmode="numeric" aria-describedby="err-res-guests" required>
                 <p class="field-error" id="err-res-guests" role="alert" hidden></p>
               </div>
 
               <div class="form-field">
                 <label for="res-area">Pilihan area duduk</label>
-                <select id="res-area" name="area">
+                <select id="res-area" name="area" aria-describedby="err-res-area">
                   <option value="Outdoor Taman Tropis">Outdoor Taman Tropis</option>
                   <option value="Indoor Bistro Sejuk">Indoor Bistro Sejuk</option>
                   <option value="Teras Kayu Depan">Teras Kayu Depan</option>
@@ -413,8 +413,8 @@
               <summary>Pengaturan Demo Presentasi: Nomor WhatsApp Tujuan</summary>
               <div class="demo-wa-inner">
                 <label for="res-demo-wa">Nomor WhatsApp tujuan uji kirim (opsional)</label>
-                <input id="res-demo-wa" name="demoWa" type="tel" inputmode="tel" placeholder="Contoh: 081234567890">
-                <p class="demo-wa-help">
+                <input id="res-demo-wa" name="demoWa" type="tel" inputmode="tel" placeholder="Contoh: 081234567890" aria-describedby="demo-wa-help err-res-demoWa">
+                <p class="demo-wa-help" id="demo-wa-help">
                   Kosongkan bila ingin mengarahkan ke kanal Linktree resmi. Saat presentasi ke manajemen Piknik, isi nomor ponsel admin untuk memperagakan pembukaan chat WhatsApp otomatis.
                 </p>
                 <p class="field-error" id="err-res-demoWa" role="alert" hidden></p>
@@ -451,7 +451,17 @@
                 </button>
               </div>
             </div>
+
+            <div class="map-live-wrapper" id="map-live-wrapper" hidden>
+              <div class="map-iframe-slot" id="map-iframe-slot"></div>
+              <div class="map-live-bar">
+                <button type="button" class="btn btn-secondary btn-compact" id="show-svg-map-btn">
+                  Tampilkan Denah Ilustrasi
+                </button>
+              </div>
+            </div>
           </div>
+          <p class="map-status-note" id="map-status-note" role="status" aria-live="polite" hidden></p>
 
           <div class="location-links">
             <a
