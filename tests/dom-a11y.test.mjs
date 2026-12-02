@@ -124,4 +124,10 @@ test('css/styles.css enforces pointer cursors, focus-visible, reduced-motion, an
 
   const widthQueries = [...css.matchAll(/@media\s*\([^)]*(?:min-width|max-width)[^)]*\)/g)];
   assert.ok(widthQueries.length >= 2, 'Expected at least 2 width breakpoints for 3-state responsive reflow');
+  assert.match(
+    css,
+    /@media\s*\(min-width:\s*900px\)\s*\{[\s\S]*?\.desktop-nav\s*\{\s*display:\s*block;/,
+    'Desktop header nav must wait until >=900px where all 5 Indonesian links fit on one row'
+  );
+  assert.match(css, /\.nav-list a\s*\{[\s\S]*?white-space:\s*nowrap;/, 'Nav links must not wrap mid-phrase');
 });

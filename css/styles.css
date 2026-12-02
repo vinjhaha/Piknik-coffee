@@ -183,6 +183,7 @@ textarea:disabled,
   display: flex;
   flex-direction: column;
   line-height: 1.05;
+  white-space: nowrap;
 }
 
 .brand-name {
@@ -214,11 +215,12 @@ textarea:disabled,
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0.5rem 0.85rem;
+  padding: 0.5rem 0.75rem;
   color: var(--text);
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
+  white-space: nowrap;
   border-radius: 8px;
   transition: background-color 0.18s ease, color 0.18s ease;
 }
@@ -244,6 +246,7 @@ textarea:disabled,
   font-family: inherit;
   font-size: 0.88rem;
   font-weight: 600;
+  white-space: nowrap;
   transition: background-color 0.18s ease, transform 0.12s ease;
 }
 
@@ -1122,20 +1125,7 @@ textarea {
   }
 }
 
-/* Breakpoint 2: Navigation & Ticket Horizontal Reflow (>= 768px) */
 @media (min-width: 768px) {
-  body {
-    padding-bottom: 0;
-  }
-
-  .desktop-nav {
-    display: block;
-  }
-
-  .mobile-bottom-nav {
-    display: none;
-  }
-
   .agenda-header {
     flex-direction: row;
     align-items: flex-end;
@@ -1154,6 +1144,21 @@ textarea {
 
   .menu-ledger-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Switch from bottom bar to top bar only when all 5 Indonesian nav labels fit on one line */
+@media (min-width: 900px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  .desktop-nav {
+    display: block;
+  }
+
+  .mobile-bottom-nav {
+    display: none;
   }
 }
 
