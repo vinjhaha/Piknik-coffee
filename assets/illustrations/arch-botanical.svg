@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" width="360" height="420" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">Ilustrasi Jendela Lengkung dan Tanaman Tropis Piknik Coffee</title>
+  <desc id="archDesc">Ilustrasi garis hangat jendela lengkung kayu jati dengan matahari pagi, dedaunan tropis, dan secangkir kopi.</desc>
+  <defs>
+    <clipPath id="windowArchClip">
+      <path d="M60,180 A120,120 0 0,1 300,180 L300,376 Q300,388 288,388 L72,388 Q60,388 60,376 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer Wooden Arch Frame -->
+  <path d="M44,180 A136,136 0 0,1 316,180 L316,384 Q316,402 298,402 L62,402 Q44,402 44,384 Z" fill="#EFE5D6" stroke="#AC401E" stroke-width="4" />
+
+  <!-- Inner Scene -->
+  <g clip-path="url(#windowArchClip)">
+    <rect x="56" y="52" width="248" height="340" fill="#F7F1E8" />
+    <!-- Morning Sun -->
+    <circle cx="180" cy="158" r="52" fill="#E57A52" opacity="0.32" />
+    <circle cx="180" cy="158" r="34" fill="#AC401E" opacity="0.85" />
+
+    <!-- Distant Teak Louvers -->
+    <g stroke="#866D5E" stroke-width="2" opacity="0.35">
+      <line x1="60" y1="96" x2="300" y2="96" />
+      <line x1="60" y1="112" x2="300" y2="112" />
+      <line x1="60" y1="128" x2="300" y2="128" />
+    </g>
+
+    <!-- Tropical Foliage Left -->
+    <path d="M56,330 Q95,255 138,238 Q108,288 88,350 Z" fill="#2D4B37" />
+    <path d="M52,285 Q102,222 146,216 Q112,254 74,312 Z" fill="#3E654B" />
+
+    <!-- Tropical Foliage Right -->
+    <path d="M304,324 Q264,248 218,234 Q250,282 274,348 Z" fill="#2D4B37" />
+    <path d="M306,276 Q258,216 212,212 Q248,250 284,306 Z" fill="#3E654B" />
+
+    <!-- Wooden Table Sill -->
+    <rect x="56" y="332" width="248" height="60" fill="#866D5E" opacity="0.24" />
+    <line x1="56" y1="332" x2="304" y2="332" stroke="#59443A" stroke-width="3" />
+
+    <!-- Coffee Cup & Saucer -->
+    <ellipse cx="180" cy="344" rx="40" ry="7" fill="#59443A" opacity="0.35" />
+    <path d="M154,306 L206,306 L200,338 Q198,344 190,344 L170,344 Q162,344 160,338 Z" fill="#AC401E" />
+    <path d="M204,312 Q218,312 218,323 Q218,334 202,334" fill="none" stroke="#AC401E" stroke-width="4.5" stroke-linecap="round" />
+    <!-- Warm Steam -->
+    <path d="M170,294 Q165,280 172,268" fill="none" stroke="#59443A" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M188,292 Q193,278 186,264" fill="none" stroke="#59443A" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Inner Arch Border -->
+  <path d="M60,180 A120,120 0 0,1 300,180 L300,376 Q300,388 288,388 L72,388 Q60,388 60,376 Z" fill="none" stroke="#59443A" stroke-width="2.5" />
+</svg>
