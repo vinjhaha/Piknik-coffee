@@ -17,28 +17,36 @@ Membaca halaman ini sebagai: landing page hospitality & bistro lokal untuk pengu
 ## Palet Warna (2 Warna Inti + 1 Aksen, Terverifikasi WCAG AA)
 
 ### Mode Pagi (`data-theme="morning"`, Default: Slow Morning)
-- `--bg`: `#F7F1E8` (Krem pasir hangat)
-- `--surface`: `#EFE5D6` (Gading tua untuk pembeda permukaan)
-- `--surface-elevated`: `#FFFDF9` (Kertas bersih untuk kartu & input)
+- `--bg`: `#F7F1E8` (Krem pasir hangat berlapis tekstur serat kertas halus)
+- `--surface`: `#EFE5D6` (Gading tua berlapis pola lengkung arsitektur tipis)
+- `--surface-elevated`: `#FFFDF9` (Kertas bersih untuk kartu utama)
+- `--input-bg`: `#F5EDE1` (Permukaan cekung hangat khusus kolom input teks; kontras `--text` > 13:1, `--border` >= 3.3:1)
+- `--band-bg`: `#3A1D14` (Cokelat terracotta sangrai untuk seksi kontras tinggi berlapis garis bilah kayu vertikal)
+- `--band-text`: `#FAF3EA` (Krem terang di atas `--band-bg`; kontras > 13:1 bahkan pada puncak garis tekstur)
+- `--band-muted`: `#E4CFC0` (Krem pasir lembut di atas `--band-bg`; kontras > 9.2:1)
 - `--text`: `#231813` (Cokelat kopi sangrai gelap; kontras > 14:1 di atas `--bg` dan `--surface`)
 - `--text-muted`: `#59443A` (Cokelat tanah; kontras > 6.8:1 di atas `--bg` dan > 6.1:1 di atas `--surface`)
 - `--accent`: `#AC401E` (Terracotta bata khas feed IG Piknik; kontras 5.65:1 terhadap `#FFFFFF`)
-- `--accent-hover`: `#8F3316` (Terracotta tua untuk status hover/aktif)
+- `--accent-hover`: `#8E3215` (Terracotta tua untuk status hover/aktif)
 - `--accent-contrast`: `#FFFFFF` (Putih bersih untuk teks di atas tombol terracotta)
 - `--leaf`: `#2D4B37` (Hijau daun tropis teduh untuk lencana status buka; kontras > 8.5:1 terhadap `#FFFFFF`)
-- `--border`: `#866D5E` (Garis batas hangat; kontras >= 3.3:1 terhadap `--bg` dan `--surface-elevated` sesuai WCAG 1.4.11)
+- `--border`: `#866D5E` (Garis batas hangat; kontras >= 3.3:1 terhadap `--bg`, `--input-bg`, dan `--surface-elevated` sesuai WCAG 1.4.11)
 
 ### Mode Malam (`data-theme="night"`: Evening Bistro & Music Session)
-- `--bg`: `#18120F` (Kayu jati malam / espresso pekat)
-- `--surface`: `#241B16` (Permukaan ruang bistro teduh)
+- `--bg`: `#18120F` (Kayu jati malam berlapis serat halus)
+- `--surface`: `#241B16` (Permukaan ruang bistro teduh berlapis garis bilah halus)
 - `--surface-elevated`: `#2F241E` (Permukaan kartu malam)
+- `--input-bg`: `#211814` (Permukaan cekung kolom input malam; kontras `--text` > 12.5:1, `--border` >= 3.8:1)
+- `--band-bg`: `#281610` (Terracotta kayu malam berlapis bilah kayu vertikal)
+- `--band-text`: `#F7EFE5` (Krem terang di atas `--band-bg`; kontras > 13:1)
+- `--band-muted`: `#D8C3B2` (Pasir hangat di atas `--band-bg`; kontras > 8.5:1)
 - `--text`: `#F5EDE2` (Krem susu hangat; kontras > 13.5:1 di atas `--bg` dan `--surface`)
 - `--text-muted`: `#CBB9A6` (Pasir terang; kontras > 7.8:1 di atas `--bg` dan > 6.5:1 di atas `--surface-elevated`)
 - `--accent`: `#E57A52` (Terracotta lampu hangat; kontras 6.45:1 terhadap `#18120F`)
 - `--accent-hover`: `#F08D68` (Terracotta cerah saat hover)
 - `--accent-contrast`: `#18120F` (Teks gelap tajam di atas tombol terracotta malam)
-- `--leaf`: `#7FA889` (Hijau daun lembut malam; kontras > 5.8:1 terhadap `#18120F`)
-- `--border`: `#947D6E` (Garis batas malam; kontras >= 3.5:1 terhadap `--bg` dan `--surface-elevated`)
+- `--leaf`: `#8AB895` (Hijau daun lembut malam; kontras > 5.8:1 terhadap `#18120F`)
+- `--border`: `#967F70` (Garis batas malam; kontras >= 3.5:1 terhadap `--bg`, `--input-bg`, dan `--surface-elevated`)
 
 ## Tipografi & Skala
 - **Judul & Angka Editorial:** `Fraunces`, fallback `Georgia, serif`.
@@ -55,4 +63,6 @@ Membaca halaman ini sebagai: landing page hospitality & bistro lokal untuk pengu
 - **Spasi:** Skala spasi proporsional berbasis `clamp()` memisahkan antarbagian secara struktural di desktop sekaligus mencegah ruang kosong memanjang berlebihan saat digulir di HP.
 - **Kartu & Variasi Komposisi:** Kartu bergambar hanya diberikan pada 3 menu unggulan agar menonjol sebagai titik fokus, sedangkan menu lainnya disajikan dalam daftar dua kolom yang ringkas dipindai.
 - **Ilustrasi & Ikon:** Ilustrasi SVG jendela lengkung kayu dan daun tropis memperkuat identitas lokal nama "Piknik", dan setiap ikon fungsional selalu berpasangan dengan label teks yang jelas.
+- **Tekstur Latar (R-07):** Garis vertikal bilah kayu (*fluted wood slats*) pada pita seksi utama meniru pagar bilah terracotta dan kisi kayu jati di foto teras asli `@piknikcoffeebistro`, sedangkan serat kertas halus serta siluet lengkung tipis pada bidang krem memberi kesan buku menu bistro cetak yang hangat.
+- **Kolom Input & Pilihan Taktil (R-14):** Kolom input teks dibingkai dalam wadah cekung berikon dengan kartu pilih area duduk, penghitung jumlah tamu bertombol +/-, dan chip menu pilihan agar pengisian reservasi di ponsel terasa cepat dan tidak seperti formulir kantor yang kaku.
 - **Mode Pagi & Malam:** Toggle suasana disediakan karena Piknik Coffee & Bistro menghidupi dua suasana berbeda setiap hari, mulai dari *Slow Morning* jam 07.00 WIB hingga *Music Session* malam pukul 23.00 WIB.

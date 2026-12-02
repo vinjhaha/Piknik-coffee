@@ -96,6 +96,9 @@ function createHarness(customOptions = {}) {
   register('ul', 'menu-list');
 
   const sessionBtnSunday = createMockElement('button', '', { dataset: { selectSession: 'sunday-music' } });
+  const areaCardIndoor = createMockElement('button', '', { 'aria-pressed': 'false', dataset: { areaChoice: 'Indoor Bistro Sejuk' } });
+  const areaCardOutdoor = createMockElement('button', '', { 'aria-pressed': 'true', dataset: { areaChoice: 'Outdoor Taman Tropis' } });
+  const dishChipParmigiana = createMockElement('button', '', { 'aria-pressed': 'false', dataset: { dishChip: 'Chicken Parmigiana' } });
 
   register('div', 'reservasi');
   register('form', 'reservation-form');
@@ -103,6 +106,9 @@ function createHarness(customOptions = {}) {
   register('input', 'res-date');
   register('input', 'res-time', { value: '19:30' });
   register('input', 'res-guests', { value: '2' });
+  register('button', 'guest-dec-btn');
+  register('button', 'guest-inc-btn');
+  register('span', 'guest-count-badge');
   register('select', 'res-area', { value: 'Outdoor Taman Tropis' });
   register('select', 'res-agenda', { value: 'Kunjungan Reguler' });
   register('textarea', 'res-notes');
@@ -139,6 +145,8 @@ function createHarness(customOptions = {}) {
     querySelectorAll: (sel) => {
       if (sel === '#menu-category-tabs [data-category]') return [tabAll, tabDrinks];
       if (sel === '[data-select-session]') return [sessionBtnSunday];
+      if (sel === '[data-area-choice]') return [areaCardOutdoor, areaCardIndoor];
+      if (sel === '[data-dish-chip]') return [dishChipParmigiana];
       if (sel === '.reveal-on-scroll') return [];
       return [];
     },
@@ -159,7 +167,19 @@ function createHarness(customOptions = {}) {
     ...customOptions.win,
   };
 
-  return { doc, win, byId, tabAll, tabDrinks, sessionBtnSunday, tabsGroup, getClipboard: () => clipboardText };
+  return {
+    doc,
+    win,
+    byId,
+    tabAll,
+    tabDrinks,
+    sessionBtnSunday,
+    areaCardIndoor,
+    areaCardOutdoor,
+    dishChipParmigiana,
+    tabsGroup,
+    getClipboard: () => clipboardText,
+  };
 }
 
 test('js/app.js passes antislop comment and em-dash hygiene checks', () => {
@@ -335,4 +355,34 @@ test('session quick-select respects prefers-reduced-motion: reduce and theme-tog
   h.byId['theme-toggle'].dispatch('click');
   assert.equal(h.byId['theme-toggle'].getAttribute('aria-label'), null);
   assert.equal(h.byId['theme-toggle'].getAttribute('aria-pressed'), 'true');
+});
+
+test('interactive area cards, guest stepper, and dish chips enrich reservation form and message', () => {
+  const { initPiknikApp } = require('../js/app.js');
+  const h = createHarness();
+  initPiknikApp(h.doc, h.win, { now: new Date('2026-12-02T03:00:00Z') });
+
+  // Clicking indoor area card syncs #res-area and aria-pressed
+  h.areaCardIndoor.dispatch('click');
+  assert.equal(h.byId['res-area'].value, 'Indoor Bistro Sejuk');
+  assert.equal(h.areaCardIndoor.getAttribute('aria-pressed'), 'true');
+  assert.equal(h.areaCardOutdoor.getAttribute('aria-pressed'), 'false');
+
+  // Clicking + guest stepper increments #res-guests and updates badge
+  h.byId['guest-inc-btn'].dispatch('click');
+  assert.equal(h.byId['res-guests'].value, '3');
+  assert.equal(h.byId['guest-count-badge'].textContent, '3 Orang');
+
+  // Selecting a favorite dish chip includes it in the formatted summary
+  h.dishChipParmigiana.dispatch('click');
+  assert.equal(h.dishChipParmigiana.getAttribute('aria-pressed'), 'true');
+
+  h.byId['res-name'].value = 'Andi';
+  h.byId['res-date'].value = '2026-12-05';
+  h.byId['res-time'].value = '19:00';
+  h.byId['reservation-form'].dispatch('submit');
+
+  assert.match(h.byId['dialog-summary-text'].textContent, /Indoor Bistro Sejuk/);
+  assert.match(h.byId['dialog-summary-text'].textContent, /3 orang/);
+  assert.match(h.byId['dialog-summary-text'].textContent, /Chicken Parmigiana/);
 });

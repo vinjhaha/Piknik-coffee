@@ -286,6 +286,10 @@
       return { valid: false, errors: errors };
     }
 
+    var dishesList = Array.isArray(data.dishes)
+      ? data.dishes.map(function (d) { return String(d).trim(); }).filter(Boolean)
+      : [];
+
     return {
       valid: true,
       errors: {},
@@ -296,6 +300,7 @@
         guests: guestsNum,
         area: area,
         agenda: typeof data.agenda === 'string' && data.agenda.trim() ? data.agenda.trim() : 'Kunjungan Reguler',
+        dishes: dishesList,
         notes: typeof data.notes === 'string' ? data.notes.trim() : '',
         demoWa: waCheck.normalized
       }
@@ -314,6 +319,9 @@
       'Pilihan Area: ' + clean.area,
       'Sesi Kunjungan: ' + clean.agenda
     ];
+    if (Array.isArray(clean.dishes) && clean.dishes.length > 0) {
+      lines.push('Menu Pilihan Awal: ' + clean.dishes.join(', '));
+    }
     if (clean.notes) {
       lines.push('Catatan Tambahan: ' + clean.notes);
     }

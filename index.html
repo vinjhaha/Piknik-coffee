@@ -75,12 +75,28 @@
 
           <dl class="hero-facts">
             <div class="fact-item">
-              <dt>Jam Operasional Baru</dt>
-              <dd>07.00 - 23.00 WIB</dd>
+              <span class="fact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 2"/>
+                </svg>
+              </span>
+              <div>
+                <dt>Jam Operasional Baru</dt>
+                <dd>07.00 - 23.00 WIB</dd>
+              </div>
             </div>
             <div class="fact-item">
-              <dt>Alamat</dt>
-              <dd>Jl. Letkol Isdiman No.63, Purbalingga</dd>
+              <span class="fact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+              </span>
+              <div>
+                <dt>Alamat Bistro</dt>
+                <dd>Jl. Letkol Isdiman No.63, Purbalingga</dd>
+              </div>
             </div>
           </dl>
         </div>
@@ -105,8 +121,11 @@
     <section class="space-section reveal-on-scroll" id="suasana">
       <div class="container">
         <div class="section-intro-split">
-          <h2>Dari kopi pagi yang tenang hingga obrolan malam di bawah lampu hangat</h2>
-          <p>
+          <div>
+            <span class="section-kicker">01 / RUANG &amp; DUA SUASANA</span>
+            <h2>Dari kopi pagi yang tenang hingga obrolan malam di bawah lampu hangat</h2>
+          </div>
+          <p class="framed-lead-copy">
             Bangunan Piknik memadukan kehangatan kayu jati dan dinding terracotta dengan keteduhan tanaman tropis, sehingga nyaman dipakai bekerja sendiri di pagi hari maupun berkumpul ramai di malam hari.
           </p>
         </div>
@@ -169,6 +188,7 @@
       <div class="container">
         <div class="agenda-header">
           <div>
+            <span class="section-kicker">02 / PANGGUNG AKUSTIK &amp; PAGI</span>
             <h2>Panggung musik rutin &amp; sesi pagi</h2>
             <p>
               Pilih suasana waktu berkunjung yang paling pas, lalu klik tombol sesi untuk langsung mengisi jadwal pada formulir reservasi meja.
@@ -235,6 +255,7 @@
       <div class="container">
         <div class="menu-header">
           <div>
+            <span class="section-kicker">03 / DAPUR BISTRO &amp; KOPI</span>
             <h2>Kurasi menu bistro, kopi, dan kudapan</h2>
             <p>
               Mulai dari hidangan Western berlapis keju leleh, nasi goreng rempah Nusantara, loyang pizza tipis, hingga es kopi susu gula aren.
@@ -256,12 +277,20 @@
 
           <div class="menu-search-field">
             <label for="menu-search">Cari menu atau bahan</label>
-            <input
-              id="menu-search"
-              type="search"
-              placeholder="Ketik mis. parmigiana, pizza, kopi susu..."
-              autocomplete="off"
-            >
+            <div class="input-shell">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M20 20l-3.5-3.5"/>
+                </svg>
+              </span>
+              <input
+                id="menu-search"
+                type="search"
+                placeholder="Ketik mis. parmigiana, pizza, kopi susu..."
+                autocomplete="off"
+              >
+            </div>
           </div>
         </div>
 
@@ -346,74 +375,248 @@
 
     <section class="booking-location-section reveal-on-scroll">
       <div class="container booking-location-grid">
-        <div class="reservation-panel" id="reservasi">
-          <h2>Siapkan reservasi meja atau cek rute lokasi</h2>
-          <p class="panel-intro">
-            Isi rencana kedatangan Anda untuk membuat format pesan reservasi meja yang rapi, siap disalin atau diteruskan langsung ke admin Piknik Coffee &amp; Bistro.
-          </p>
+        <div class="booking-showcase-col">
+          <div class="showcase-copy-block">
+            <span class="band-kicker">RESERVASI MEJA &amp; LOKASI BISTRO</span>
+            <h2>Siapkan meja untuk kopi pagi, santap keluarga, atau malam akustik.</h2>
+            <p class="band-lead">
+              Atur jumlah tamu, pilih sudut duduk favorit, dan tandai menu incaranmu untuk langsung membuat draf reservasi meja yang siap dikirim ke tim Piknik Coffee &amp; Bistro.
+            </p>
 
-          <h3>Formulir reservasi meja</h3>
+            <div class="showcase-mosaic" aria-hidden="true">
+              <div class="mosaic-tall">
+                <img src="assets/images/hero-morning-patio.jpg" alt="" width="896" height="1200" loading="lazy">
+              </div>
+              <div class="mosaic-stack">
+                <img src="assets/images/menu-parmigiana.jpg" alt="" width="1200" height="896" loading="lazy">
+                <img src="assets/images/menu-pizza-coffee.jpg" alt="" width="1200" height="896" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <aside class="location-panel" id="lokasi" aria-label="Lokasi dan Peta Piknik Coffee">
+            <div class="card-header-row">
+              <div>
+                <h3>Alamat &amp; peta lokasi</h3>
+                <p class="card-sub">Pusat kota Purbalingga, mudah dijangkau kendaraan roda dua &amp; empat.</p>
+              </div>
+              <span class="card-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+              </span>
+            </div>
+
+            <address class="address-card">
+              <strong>Piknik Coffee &amp; Bistro</strong><br>
+              Jl. Letkol Isdiman No.63, Purbalingga Wetan,<br>
+              Kec. Purbalingga, Kabupaten Purbalingga, Jawa Tengah<br>
+              <span class="address-hours">Buka setiap hari: 07.00 - 23.00 WIB</span>
+            </address>
+
+            <div class="map-frame-box" id="map-embed-container">
+              <div class="map-preview-card" id="map-preview-card">
+                <img
+                  src="assets/illustrations/map-purbalingga.svg"
+                  alt="Denah jalan menuju Piknik Coffee dan Bistro di Jl. Letkol Isdiman No.63 Purbalingga Wetan"
+                  width="640"
+                  height="380"
+                  loading="lazy"
+                >
+                <div class="map-preview-overlay">
+                  <button type="button" class="btn btn-primary" id="load-map-btn">
+                    Muat Peta Interaktif di Halaman Ini
+                  </button>
+                </div>
+              </div>
+
+              <div class="map-live-wrapper" id="map-live-wrapper" hidden>
+                <div class="map-iframe-slot" id="map-iframe-slot"></div>
+                <div class="map-live-bar">
+                  <button type="button" class="btn btn-secondary btn-compact" id="show-svg-map-btn">
+                    Tampilkan Denah Ilustrasi
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="map-status-note" id="map-status-note" role="status" aria-live="polite" hidden></p>
+
+            <div class="location-links">
+              <a
+                class="btn btn-secondary"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Piknik+Coffee+Jl.+Letkol+Isdiman+No.63+Purbalingga"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Rute di Google Maps
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://linktr.ee/piknikcoffeebistro"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Linktree Resmi
+              </a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="reservation-panel" id="reservasi">
+          <div class="card-header-row">
+            <div>
+              <h3>Simulasi &amp; Ringkasan Reservasi Meja</h3>
+              <p class="card-sub">
+                Pilih area, jumlah kursi, dan waktu kedatangan untuk menyusun format pesan WhatsApp otomatis.
+              </p>
+            </div>
+            <span class="card-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                <path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+              </svg>
+            </span>
+          </div>
+
           <form id="reservation-form" novalidate>
+            <div class="area-picker-block" role="group" aria-label="Kartu cepat pilihan area duduk">
+              <div class="area-choice-grid">
+                <button type="button" class="area-choice-card is-selected" data-area-choice="Outdoor Taman Tropis" aria-pressed="true">
+                  <span class="area-card-eyebrow">Paling Diminati</span>
+                  <strong class="area-card-title">Outdoor Taman</strong>
+                  <span class="area-card-meta">Teduh &amp; Asri</span>
+                </button>
+                <button type="button" class="area-choice-card" data-area-choice="Indoor Bistro Sejuk" aria-pressed="false">
+                  <span class="area-card-eyebrow">Kerja &amp; Keluarga</span>
+                  <strong class="area-card-title">Indoor Bistro</strong>
+                  <span class="area-card-meta">Sejuk &amp; Wi-Fi</span>
+                </button>
+                <button type="button" class="area-choice-card" data-area-choice="Teras Kayu Depan" aria-pressed="false">
+                  <span class="area-card-eyebrow">Sesi Musik</span>
+                  <strong class="area-card-title">Teras Kayu</strong>
+                  <span class="area-card-meta">Dekat Akustik</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="guest-stepper-box">
+              <div class="guest-stepper-top">
+                <label for="res-guests">Estimasi jumlah tamu</label>
+                <span class="guest-pill-badge" id="guest-count-badge">2 Orang</span>
+              </div>
+              <div class="guest-stepper-controls">
+                <button type="button" class="stepper-btn" id="guest-dec-btn" aria-label="Kurangi jumlah tamu">-</button>
+                <div class="input-shell input-shell-center">
+                  <input id="res-guests" name="guests" type="number" min="1" max="30" value="2" inputmode="numeric" aria-describedby="err-res-guests" required>
+                </div>
+                <button type="button" class="stepper-btn" id="guest-inc-btn" aria-label="Tambah jumlah tamu">+</button>
+              </div>
+              <p class="field-error" id="err-res-guests" role="alert" hidden></p>
+            </div>
+
             <div class="form-field">
               <label for="res-name">Nama pemesan</label>
-              <input id="res-name" name="name" type="text" autocomplete="name" placeholder="Nama lengkap Anda" aria-describedby="err-res-name" required>
+              <div class="input-shell">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/>
+                  </svg>
+                </span>
+                <input id="res-name" name="name" type="text" autocomplete="name" placeholder="Contoh: Rina Putri" aria-describedby="err-res-name" required>
+              </div>
               <p class="field-error" id="err-res-name" role="alert" hidden></p>
             </div>
 
             <div class="form-row-2">
               <div class="form-field">
                 <label for="res-date">Tanggal kedatangan</label>
-                <input id="res-date" name="date" type="date" aria-describedby="err-res-date" required>
+                <div class="input-shell">
+                  <span class="input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2"/>
+                      <path d="M16 2v4M8 2v4M3 10h18"/>
+                    </svg>
+                  </span>
+                  <input id="res-date" name="date" type="date" aria-describedby="err-res-date" required>
+                </div>
                 <p class="field-error" id="err-res-date" role="alert" hidden></p>
               </div>
 
               <div class="form-field">
-                <label for="res-time">Jam tiba (07:00 - 22:00 WIB)</label>
-                <input id="res-time" name="time" type="time" min="07:00" max="22:00" value="19:30" aria-describedby="err-res-time" required>
+                <label for="res-time">Jam tiba (07:00 - 22:00)</label>
+                <div class="input-shell">
+                  <span class="input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="9"/>
+                      <path d="M12 7v5l3 2"/>
+                    </svg>
+                  </span>
+                  <input id="res-time" name="time" type="time" min="07:00" max="22:00" value="19:30" aria-describedby="err-res-time" required>
+                </div>
                 <p class="field-error" id="err-res-time" role="alert" hidden></p>
               </div>
             </div>
 
             <div class="form-row-2">
               <div class="form-field">
-                <label for="res-guests">Jumlah tamu (orang)</label>
-                <input id="res-guests" name="guests" type="number" min="1" max="30" value="2" inputmode="numeric" aria-describedby="err-res-guests" required>
-                <p class="field-error" id="err-res-guests" role="alert" hidden></p>
+                <label for="res-area">Konfirmasi area duduk</label>
+                <div class="input-shell">
+                  <select id="res-area" name="area" aria-describedby="err-res-area">
+                    <option value="Outdoor Taman Tropis">Outdoor Taman Tropis</option>
+                    <option value="Indoor Bistro Sejuk">Indoor Bistro Sejuk</option>
+                    <option value="Teras Kayu Depan">Teras Kayu Depan</option>
+                    <option value="Menyesuaikan Ketersediaan">Menyesuaikan Ketersediaan</option>
+                  </select>
+                </div>
+                <p class="field-error" id="err-res-area" role="alert" hidden></p>
               </div>
 
               <div class="form-field">
-                <label for="res-area">Pilihan area duduk</label>
-                <select id="res-area" name="area" aria-describedby="err-res-area">
-                  <option value="Outdoor Taman Tropis">Outdoor Taman Tropis</option>
-                  <option value="Indoor Bistro Sejuk">Indoor Bistro Sejuk</option>
-                  <option value="Teras Kayu Depan">Teras Kayu Depan</option>
-                  <option value="Menyesuaikan Ketersediaan">Menyesuaikan Ketersediaan</option>
-                </select>
-                <p class="field-error" id="err-res-area" role="alert" hidden></p>
+                <label for="res-agenda">Sesi kunjungan</label>
+                <div class="input-shell">
+                  <select id="res-agenda" name="agenda">
+                    <option value="Kunjungan Reguler">Kunjungan Reguler</option>
+                    <option value="Slow Morning (07.00 - 11.00 WIB)">Slow Morning (07.00 - 11.00 WIB)</option>
+                    <option value="Weekdays Jamming">Weekdays Jamming</option>
+                    <option value="Sunday Music Session">Sunday Music Session</option>
+                    <option value="Acara Kumpul Keluarga / Komunitas">Acara Kumpul Keluarga / Komunitas</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="dish-chips-block" role="group" aria-label="Menu pilihan awal opsional">
+              <span class="chips-group-label">Tandai menu favorit untuk meja Anda (opsional)</span>
+              <div class="dish-chips-list">
+                <button type="button" class="dish-chip" data-dish-chip="Chicken Parmigiana" aria-pressed="false">Chicken Parmigiana</button>
+                <button type="button" class="dish-chip" data-dish-chip="Smoked Beef Pizza" aria-pressed="false">Smoked Beef Pizza</button>
+                <button type="button" class="dish-chip" data-dish-chip="Kopi Susu Nusantara" aria-pressed="false">Kopi Susu Nusantara</button>
+                <button type="button" class="dish-chip" data-dish-chip="Croissant Pagi" aria-pressed="false">Croissant Pagi</button>
+                <button type="button" class="dish-chip" data-dish-chip="Churros Klasik" aria-pressed="false">Churros Klasik</button>
               </div>
             </div>
 
             <div class="form-field">
-              <label for="res-agenda">Sesi kunjungan</label>
-              <select id="res-agenda" name="agenda">
-                <option value="Kunjungan Reguler">Kunjungan Reguler</option>
-                <option value="Slow Morning (07.00 - 11.00 WIB)">Slow Morning (07.00 - 11.00 WIB)</option>
-                <option value="Weekdays Jamming">Weekdays Jamming</option>
-                <option value="Sunday Music Session">Sunday Music Session</option>
-                <option value="Acara Kumpul Keluarga / Komunitas">Acara Kumpul Keluarga / Komunitas</option>
-              </select>
-            </div>
-
-            <div class="form-field">
-              <label for="res-notes">Catatan tambahan (opsional)</label>
-              <textarea id="res-notes" name="notes" rows="2" placeholder="Contoh: butuh kursi anak, dekat panggung musik, atau dekat stopkontak..."></textarea>
+              <label for="res-notes">Permintaan khusus meja (opsional)</label>
+              <div class="input-shell input-shell-textarea">
+                <textarea id="res-notes" name="notes" rows="2" placeholder="Contoh: butuh kursi anak, meja dekat panggung akustik, atau dekat stopkontak..."></textarea>
+              </div>
             </div>
 
             <details class="demo-wa-details">
               <summary>Pengaturan Demo Presentasi: Nomor WhatsApp Tujuan</summary>
               <div class="demo-wa-inner">
                 <label for="res-demo-wa">Nomor WhatsApp tujuan uji kirim (opsional)</label>
-                <input id="res-demo-wa" name="demoWa" type="tel" inputmode="tel" placeholder="Contoh: 081234567890" aria-describedby="demo-wa-help err-res-demoWa">
+                <div class="input-shell">
+                  <span class="input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                  </span>
+                  <input id="res-demo-wa" name="demoWa" type="tel" inputmode="tel" placeholder="Contoh: 081234567890" aria-describedby="demo-wa-help err-res-demoWa">
+                </div>
                 <p class="demo-wa-help" id="demo-wa-help">
                   Kosongkan bila ingin mengarahkan ke kanal Linktree resmi. Saat presentasi ke manajemen Piknik, isi nomor ponsel admin untuk memperagakan pembukaan chat WhatsApp otomatis.
                 </p>
@@ -426,62 +629,6 @@
             </button>
           </form>
         </div>
-
-        <aside class="location-panel" id="lokasi" aria-label="Lokasi dan Peta Piknik Coffee">
-          <h3>Alamat &amp; peta lokasi</h3>
-          <address class="address-card">
-            <strong>Piknik Coffee &amp; Bistro</strong><br>
-            Jl. Letkol Isdiman No.63, Purbalingga Wetan,<br>
-            Kec. Purbalingga, Kabupaten Purbalingga, Jawa Tengah<br>
-            <span class="address-hours">Buka setiap hari: 07.00 - 23.00 WIB</span>
-          </address>
-
-          <div class="map-frame-box" id="map-embed-container">
-            <div class="map-preview-card" id="map-preview-card">
-              <img
-                src="assets/illustrations/map-purbalingga.svg"
-                alt="Denah jalan menuju Piknik Coffee dan Bistro di Jl. Letkol Isdiman No.63 Purbalingga Wetan"
-                width="640"
-                height="380"
-                loading="lazy"
-              >
-              <div class="map-preview-overlay">
-                <button type="button" class="btn btn-primary" id="load-map-btn">
-                  Muat Peta Interaktif di Halaman Ini
-                </button>
-              </div>
-            </div>
-
-            <div class="map-live-wrapper" id="map-live-wrapper" hidden>
-              <div class="map-iframe-slot" id="map-iframe-slot"></div>
-              <div class="map-live-bar">
-                <button type="button" class="btn btn-secondary btn-compact" id="show-svg-map-btn">
-                  Tampilkan Denah Ilustrasi
-                </button>
-              </div>
-            </div>
-          </div>
-          <p class="map-status-note" id="map-status-note" role="status" aria-live="polite" hidden></p>
-
-          <div class="location-links">
-            <a
-              class="btn btn-secondary"
-              href="https://www.google.com/maps/search/?api=1&amp;query=Piknik+Coffee+Jl.+Letkol+Isdiman+No.63+Purbalingga"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Buka Rute di Google Maps
-            </a>
-            <a
-              class="btn btn-secondary"
-              href="https://linktr.ee/piknikcoffeebistro"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Buka Linktree Resmi
-            </a>
-          </div>
-        </aside>
       </div>
     </section>
   </main>

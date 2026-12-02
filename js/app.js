@@ -295,11 +295,88 @@
     var resDate = doc.getElementById('res-date');
     var resTime = doc.getElementById('res-time');
     var resGuests = doc.getElementById('res-guests');
+    var guestDecBtn = doc.getElementById('guest-dec-btn');
+    var guestIncBtn = doc.getElementById('guest-inc-btn');
+    var guestBadge = doc.getElementById('guest-count-badge');
     var resArea = doc.getElementById('res-area');
+    var areaCards = doc.querySelectorAll('[data-area-choice]');
+    var dishChips = doc.querySelectorAll('[data-dish-chip]');
     var resAgenda = doc.getElementById('res-agenda');
     var resNotes = doc.getElementById('res-notes');
     var resDemoWa = doc.getElementById('res-demo-wa');
     var submitBtn = doc.getElementById('submit-reservation-btn');
+
+    function syncGuestBadge() {
+      if (!resGuests || !guestBadge) return;
+      var n = parseInt(resGuests.value, 10);
+      if (!isNaN(n) && n >= 1) {
+        guestBadge.textContent = n + ' Orang';
+      }
+    }
+
+    function stepGuests(delta) {
+      if (!resGuests) return;
+      var current = parseInt(resGuests.value, 10);
+      if (isNaN(current)) current = 2;
+      var next = Math.max(1, Math.min(30, current + delta));
+      resGuests.value = String(next);
+      syncGuestBadge();
+    }
+
+    if (guestDecBtn) {
+      guestDecBtn.addEventListener('click', function () { stepGuests(-1); });
+    }
+    if (guestIncBtn) {
+      guestIncBtn.addEventListener('click', function () { stepGuests(1); });
+    }
+    if (resGuests) {
+      resGuests.addEventListener('input', syncGuestBadge);
+      syncGuestBadge();
+    }
+
+    function syncAreaCards(selectedValue) {
+      for (var a = 0; a < areaCards.length; a++) {
+        var card = areaCards[a];
+        var isMatch = card.dataset.areaChoice === selectedValue;
+        card.classList.toggle('is-selected', isMatch);
+        card.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      }
+    }
+
+    for (var ac = 0; ac < areaCards.length; ac++) {
+      (function (cardBtn) {
+        cardBtn.addEventListener('click', function () {
+          var chosen = cardBtn.dataset.areaChoice || 'Outdoor Taman Tropis';
+          if (resArea) resArea.value = chosen;
+          syncAreaCards(chosen);
+        });
+      })(areaCards[ac]);
+    }
+
+    if (resArea) {
+      resArea.addEventListener('change', function () {
+        syncAreaCards(resArea.value);
+      });
+    }
+
+    for (var dc = 0; dc < dishChips.length; dc++) {
+      (function (chipBtn) {
+        chipBtn.addEventListener('click', function () {
+          var nextPressed = chipBtn.getAttribute('aria-pressed') !== 'true';
+          chipBtn.setAttribute('aria-pressed', nextPressed ? 'true' : 'false');
+        });
+      })(dishChips[dc]);
+    }
+
+    function getSelectedDishes() {
+      var picked = [];
+      for (var i = 0; i < dishChips.length; i++) {
+        if (dishChips[i].getAttribute('aria-pressed') === 'true') {
+          picked.push(dishChips[i].dataset.dishChip);
+        }
+      }
+      return picked;
+    }
 
     var todayIso = logic.getTodayWibIso(now);
     if (resDate) {
@@ -400,6 +477,7 @@
             guests: resGuests ? resGuests.value : '',
             area: resArea ? resArea.value : '',
             agenda: resAgenda ? resAgenda.value : '',
+            dishes: getSelectedDishes(),
             notes: resNotes ? resNotes.value : '',
             demoWa: resDemoWa ? resDemoWa.value : ''
           },

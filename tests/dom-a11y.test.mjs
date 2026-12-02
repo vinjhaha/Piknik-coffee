@@ -56,7 +56,12 @@ test('CSS Morning and Night palettes satisfy WCAG 2.x AA text and non-text contr
     assert.ok(contrastRatio(t['leaf-contrast'], t.leaf) >= 4.5, `${modeName}: leaf-contrast vs leaf < 4.5`);
     assert.ok(contrastRatio(t.error, t.surface) >= 4.5, `${modeName}: error vs surface < 4.5`);
     assert.ok(contrastRatio(t.error, t['surface-elevated']) >= 4.5, `${modeName}: error vs surface-elevated < 4.5`);
+    assert.ok(contrastRatio(t.text, t['input-bg']) >= 4.5, `${modeName}: text vs input-bg < 4.5`);
+    assert.ok(contrastRatio(t['text-muted'], t['input-bg']) >= 4.5, `${modeName}: text-muted vs input-bg < 4.5`);
+    assert.ok(contrastRatio(t['band-text'], t['band-bg']) >= 4.5, `${modeName}: band-text vs band-bg < 4.5`);
+    assert.ok(contrastRatio(t['band-muted'], t['band-bg']) >= 4.5, `${modeName}: band-muted vs band-bg < 4.5`);
     assert.ok(contrastRatio(t.border, t.bg) >= 3.0, `${modeName}: border vs bg < 3.0`);
+    assert.ok(contrastRatio(t.border, t['input-bg']) >= 3.0, `${modeName}: border vs input-bg < 3.0`);
     assert.ok(contrastRatio(t.border, t['surface-elevated']) >= 3.0, `${modeName}: border vs surface-elevated < 3.0`);
   }
 });
@@ -150,5 +155,15 @@ test('css/styles.css enforces pointer cursors, focus-visible, reduced-motion, an
     css,
     /\.demo-wa-details summary::after/,
     '.demo-wa-details summary must display an explicit disclosure indicator'
+  );
+  assert.match(
+    css,
+    /repeating-linear-gradient\(\s*90deg/,
+    'css/styles.css must define vertical fluted slat background texture'
+  );
+  assert.match(
+    css,
+    /\.input-shell\b/,
+    'css/styles.css must define tactile .input-shell wrappers for text inputs'
   );
 });
