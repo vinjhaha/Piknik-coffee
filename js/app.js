@@ -604,7 +604,7 @@
         mapLiveWrapper.hidden = false;
         if (mapStatusNote) {
           mapStatusNote.textContent =
-            'Menampilkan peta interaktif Jl. Letkol Isdiman No.63. Gunakan tombol Tampilkan Denah Ilustrasi bila peta eksternal terblokir.';
+            'Menampilkan peta interaktif Jl. Jenderal Ahmad Yani No.36 (Kandang Gampang). Gunakan tombol Tampilkan Denah Ilustrasi bila peta eksternal terblokir.';
           mapStatusNote.hidden = false;
         }
         if (!mapIframeMounted) {
@@ -613,7 +613,7 @@
             'title="Peta Interaktif Lokasi Piknik Coffee dan Bistro Purbalingga" ' +
             'width="640" height="380" loading="lazy" ' +
             'referrerpolicy="no-referrer-when-downgrade" ' +
-            'src="https://maps.google.com/maps?q=Jl.+Letkol+Isdiman+No.63,+Purbalingga+Wetan,+Purbalingga&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed">' +
+            'src="https://maps.google.com/maps?q=-7.3910712,109.3526294+(Piknik+Coffee+Bistro)&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=&amp;output=embed">' +
             '</iframe>';
           mapIframeMounted = true;
         }

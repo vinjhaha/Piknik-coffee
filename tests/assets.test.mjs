@@ -13,8 +13,7 @@ test('all local photography and SVG illustration assets exist and are non-empty'
   const required = [
     'assets/images/hero-morning-patio.jpg',
     'assets/images/space-bistro-interior.jpg',
-    'assets/images/menu-parmigiana.jpg',
-    'assets/images/menu-pizza-coffee.jpg',
+    'assets/images/menu-chicken-steak.jpg',
     'assets/illustrations/map-purbalingga.svg',
   ];
   for (const file of required) {

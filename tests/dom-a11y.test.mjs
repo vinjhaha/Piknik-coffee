@@ -132,6 +132,15 @@ test('index.html meets semantic, navigation, label, media, and copy hygiene gate
   assert.doesNotMatch(html, /section-kicker|band-kicker|01\s*\/|02\s*\/|03\s*\//i, 'No numbered eyebrow slop bars above headings');
   assert.doesNotMatch(html, /arch-botanical\.svg/i, 'Facilities section must not use cartoon botanical symbol');
   assert.match(html, /class="facility-spec-grid"/i, 'Facilities section must use structured specification grid');
+
+  assert.doesNotMatch(html, /Letkol Isdiman|Purbalingga Wetan/i, 'Must not reference Piknik Eatery (Letkol Isdiman) address');
+  assert.match(html, /Ahmad Yani No\.36/i, 'Must reference Piknik Coffee & Bistro address at Jl. Jenderal Ahmad Yani No.36');
+  assert.match(html, /Kandang Gampang/i, 'Must reference Kelurahan Kandang Gampang');
+
+  const mapSvg = fs.readFileSync('assets/illustrations/map-purbalingga.svg', 'utf8');
+  assert.doesNotMatch(mapSvg, /Letkol Isdiman|Purbalingga Wetan/i, 'Map SVG must not show Eatery street');
+  assert.match(mapSvg, /AHMAD YANI/i, 'Map SVG must display Jl. Ahmad Yani');
+  assert.match(mapSvg, /Usman Janatin/i, 'Map SVG must display nearby Usman Janatin City Park landmark');
 });
 
 test('css/styles.css enforces pointer cursors, focus-visible, reduced-motion, and 3-stage responsive layout', () => {

@@ -2,9 +2,9 @@
 
 ## Identitas & Karakter Brand
 - **Nama Brand:** Piknik Coffee & Bistro (`@piknikcoffeebistro`)
-- **Lokasi Fisik:** Jl. Letkol Isdiman No.63, Purbalingga Wetan, Kec. Purbalingga, Jawa Tengah
+- **Lokasi Fisik:** Jl. Jenderal Ahmad Yani No.36, Kandang Gampang, Kec. Purbalingga, Kabupaten Purbalingga, Jawa Tengah
 - **Jam Operasional:** Setiap hari, 07.00 s.d. 23.00 WIB
-- **Kepribadian Visual:** Hangat, santai, akrab, memadukan material kayu jati klasik Jawa dengan keteduhan tanaman tropis serta semangat komunitas musik akustik lokal.
+- **Kepribadian Visual:** Hangat, santai, akrab, memadukan dinding keramik terracotta hangat dan kayu jati dengan keteduhan tanaman tropis serta panggung komunitas musik akustik lokal.
 
 ## Design Read & Three Dials
 Membaca halaman ini sebagai: landing page hospitality & bistro lokal untuk pengunjung kafe (mayoritas pengguna mobile dari bio Instagram) sekaligus prototipe pitch bisnis ke pemilik kafe, dalam bahasa visual editorial hangat tropis-kayu Jawa, dengan dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
@@ -62,7 +62,7 @@ Membaca halaman ini sebagai: landing page hospitality & bistro lokal untuk pengu
 - **Tata Letak:** Urutan bagian disusun mengikuti keputusan nyata calon pengunjung (cek jam buka & suasana, lihat jadwal live music, pilih menu & kisaran harga, lalu pesan meja atau buka peta) tanpa bar nomor *eyebrow* dekoratif di atas judul.
 - **Spasi:** Skala spasi proporsional berbasis `clamp()` memisahkan antarbagian secara struktural di desktop sekaligus mencegah ruang kosong memanjang berlebihan saat digulir di HP.
 - **Kartu & Variasi Komposisi:** Kartu bergambar hanya diberikan pada 3 menu unggulan agar menonjol sebagai titik fokus, daftar fasilitas ruang disusun dalam kisi spesifikasi arsitektural dua kolom yang rapi tanpa simbol/kartun, sedangkan menu lainnya disajikan dalam daftar dua kolom yang ringkas dipindai.
-- **Ilustrasi & Ikon:** Denah vektor lokal memandu lokasi Jl. Letkol Isdiman No.63 sebelum peta interaktif dimuat, dan ikon fungsional hanya dipakai pada kontrol navigasi serta input formulir.
+- **Ilustrasi & Ikon:** Denah vektor lokal memandu lokasi Jl. Jenderal Ahmad Yani No.36 (Kandang Gampang, dekat Taman Kota Usman Janatin) sebelum peta interaktif dimuat, dan ikon fungsional hanya dipakai pada kontrol navigasi serta input formulir.
 - **Tekstur Latar (R-07):** Garis vertikal bilah kayu (*fluted wood slats*) pada pita seksi utama meniru pagar bilah terracotta dan kisi kayu jati di foto teras asli `@piknikcoffeebistro`, sedangkan serat kertas halus serta siluet lengkung tipis pada bidang krem memberi kesan buku menu bistro cetak yang hangat.
 - **Kolom Input & Pilihan Taktil (R-14):** Kolom input teks dibingkai dalam wadah cekung berikon dengan kartu pilih area duduk, penghitung jumlah tamu bertombol +/-, dan chip menu pilihan agar pengisian reservasi di ponsel terasa cepat dan tidak seperti formulir kantor yang kaku.
 - **Mode Pagi & Malam:** Toggle suasana disediakan karena Piknik Coffee & Bistro menghidupi dua suasana berbeda setiap hari, mulai dari *Slow Morning* jam 07.00 WIB hingga *Music Session* malam pukul 23.00 WIB.

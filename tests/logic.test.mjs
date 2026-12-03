@@ -34,12 +34,15 @@ test('filterMenuItems handles categories, whitespace-padded case-insensitive que
   const allItems = filterMenuItems(MENU_ITEMS, { category: 'all', query: '' });
   assert.equal(allItems.length, MENU_ITEMS.length);
 
-  const pizzaBurger = filterMenuItems(MENU_ITEMS, { category: 'pizza-burger', query: '' });
-  assert.ok(pizzaBurger.length >= 2);
-  assert.ok(pizzaBurger.every((item) => item.category === 'pizza-burger'));
+  const westernBowl = filterMenuItems(MENU_ITEMS, { category: 'western-bowl', query: '' });
+  assert.ok(westernBowl.length >= 2);
+  assert.ok(westernBowl.every((item) => item.category === 'western-bowl'));
 
   const kopiQuery = filterMenuItems(MENU_ITEMS, { category: 'all', query: '   KOPI susu  ' });
   assert.ok(kopiQuery.some((item) => item.name.toLowerCase().includes('kopi susu')));
+
+  const senerekQuery = filterMenuItems(MENU_ITEMS, { category: 'all', query: 'senerek' });
+  assert.ok(senerekQuery.length >= 1, 'Expected Coffee & Bistro signature Sop Senerek / Sate Lilit item');
 
   const noMatch = filterMenuItems(MENU_ITEMS, { category: 'all', query: 'sushi sashimi' });
   assert.deepEqual(noMatch, []);

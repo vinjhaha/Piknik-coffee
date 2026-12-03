@@ -98,7 +98,7 @@ function createHarness(customOptions = {}) {
   const sessionBtnSunday = createMockElement('button', '', { dataset: { selectSession: 'sunday-music' } });
   const areaCardIndoor = createMockElement('button', '', { 'aria-pressed': 'false', dataset: { areaChoice: 'Indoor Bistro Sejuk' } });
   const areaCardOutdoor = createMockElement('button', '', { 'aria-pressed': 'true', dataset: { areaChoice: 'Outdoor Taman Tropis' } });
-  const dishChipParmigiana = createMockElement('button', '', { 'aria-pressed': 'false', dataset: { dishChip: 'Chicken Parmigiana' } });
+  const dishChipParmigiana = createMockElement('button', '', { 'aria-pressed': 'false', dataset: { dishChip: 'Chicken Steak Mac & Cheese' } });
 
   register('div', 'reservasi');
   register('form', 'reservation-form');
@@ -227,7 +227,7 @@ test('menu search shows empty state with reset, and error state recovers on retr
   h.byId['menu-retry-btn'].dispatch('click');
   assert.equal(h.byId['menu-state-error'].hidden, true);
   assert.equal(h.byId['menu-content-wrapper'].hidden, false);
-  assert.match(h.byId['menu-featured-grid'].innerHTML, /Chicken Parmigiana/);
+  assert.match(h.byId['menu-featured-grid'].innerHTML, /Chicken Steak with Mac &amp; Cheese/);
 
   // Search unmatched query -> empty state visible
   h.byId['menu-search'].value = 'sushi sashimi';
@@ -315,11 +315,11 @@ test('featured-only search query renders dish once and hides empty ledger sectio
   const h = createHarness();
   initPiknikApp(h.doc, h.win);
 
-  h.byId['menu-search'].value = '  kopi susu  ';
+  h.byId['menu-search'].value = '  es kopi susu piknik  ';
   h.byId['menu-search'].dispatch('input');
 
   assert.equal(h.byId['menu-featured-section'].hidden, false);
-  assert.match(h.byId['menu-featured-grid'].innerHTML, /Kopi Susu Nusantara Signature/);
+  assert.match(h.byId['menu-featured-grid'].innerHTML, /Es Kopi Susu Piknik/);
   assert.equal(h.byId['menu-ledger-section'].hidden, true);
   assert.equal(h.byId['menu-list'].innerHTML, '');
 });
@@ -384,5 +384,5 @@ test('interactive area cards, guest stepper, and dish chips enrich reservation f
 
   assert.match(h.byId['dialog-summary-text'].textContent, /Indoor Bistro Sejuk/);
   assert.match(h.byId['dialog-summary-text'].textContent, /3 orang/);
-  assert.match(h.byId['dialog-summary-text'].textContent, /Chicken Parmigiana/);
+  assert.match(h.byId['dialog-summary-text'].textContent, /Chicken Steak Mac & Cheese/);
 });

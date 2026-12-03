@@ -9,114 +9,121 @@
 
   var MENU_CATEGORIES = [
     { id: 'all', label: 'Semua Menu' },
-    { id: 'bistro', label: 'Hidangan Utama' },
-    { id: 'pizza-burger', label: 'Pizza & Burger' },
-    { id: 'drinks', label: 'Kopi & Minuman' },
-    { id: 'snacks', label: 'Pagi & Kudapan' }
+    { id: 'bistro', label: 'Hidangan Nusantara' },
+    { id: 'western-bowl', label: 'Steak, Pasta & Bowl' },
+    { id: 'drinks', label: 'Kopi & Signature' },
+    { id: 'snacks', label: 'Slow Morning & Bites' }
   ];
 
   var MENU_ITEMS = [
     {
-      id: 'chicken-parmigiana',
-      name: 'Chicken Parmigiana',
-      category: 'bistro',
-      priceRange: '±Rp37.500',
-      description: 'Dada ayam renyah berlapis saus tomat herba dan keju leleh, disajikan bersama kentang goreng dan sayuran segar.',
+      id: 'chicken-steak-mac',
+      name: 'Chicken Steak with Mac & Cheese',
+      category: 'western-bowl',
+      priceRange: '±Rp46.000',
+      description: 'Steak ayam renyah bersaus gurih keju yang disajikan bersama mac and cheese lembut, potato wedges, dan salad segar.',
       featured: true,
-      tag: 'Favorit Bistro',
-      image: 'assets/images/menu-parmigiana.jpg',
+      tag: 'Andalan Bistro',
+      image: 'assets/images/menu-chicken-steak.jpg',
       imageWidth: 1200,
       imageHeight: 896,
-      imageAlt: 'Sepiring Chicken Parmigiana dengan saus tomat keju leleh dan kentang di atas meja kayu'
+      imageAlt: 'Sepiring Chicken Steak berlapis keju leleh dengan potato wedges dan salad segar di meja kayu Piknik Bistro'
     },
     {
-      id: 'smoked-beef-pizza',
-      name: 'Smoked Beef Mushroom Pizza',
-      category: 'pizza-burger',
-      priceRange: 'Rp30.000 - Rp34.000',
-      description: 'Adonan tipis hangat dengan irisan daging sapi asap, jamur kancing, dan lelehan mozzarella untuk dibagi bersama.',
-      featured: true,
-      tag: 'Teman Kumpul',
-      image: 'assets/images/menu-pizza-coffee.jpg',
-      imageWidth: 1200,
-      imageHeight: 896,
-      imageAlt: 'Smoked Beef Mushroom Pizza di atas papan saji kayu berdampingan dengan es kopi susu'
-    },
-    {
-      id: 'kopi-susu-nusantara',
-      name: 'Kopi Susu Nusantara Signature',
+      id: 'es-kopi-susu-piknik',
+      name: 'Es Kopi Susu Piknik & Slow Morning Latte',
       category: 'drinks',
-      priceRange: 'Rp18.000 - Rp24.000',
-      description: 'Perpaduan espresso sangrai medium, susu segar dingin, dan manis legit gula aren lokal.',
+      priceRange: 'Rp20.000 - Rp28.000',
+      description: 'Kopi susu gula aren khas Piknik Coffee & Bistro serta seduhan latte hangat pendamping croissant pagi.',
       featured: true,
       tag: 'Khas Piknik',
       image: 'assets/images/hero-morning-patio.jpg',
       imageWidth: 896,
       imageHeight: 1200,
-      imageAlt: 'Secangkir kopi pagi dan kue pendamping di meja kayu teras Piknik Coffee'
+      imageAlt: 'Secangkir latte hangat, croissant, dan kue pendamping di meja kayu teras Piknik Coffee'
     },
     {
-      id: 'katsu-melted-cheese',
-      name: 'Chicken Katsu Melted Cheese',
+      id: 'nasi-sop-senerek-sate-lilit',
+      name: 'Nasi Sop Senerek Sapi & Nasi Sate Lilit',
       category: 'bistro',
-      priceRange: '±Rp33.500',
-      description: 'Ayam katsu goreng keemasan disiram saus keju gurih hangat dan pendamping nasi atau kentang.'
+      priceRange: 'Rp28.000 - Rp38.000',
+      description: 'Hidangan hangat berkuah kaldu sapi kacang merah khas Nusantara serta sajian nasi sate lilit berbumbu rempah di ruang bistro.',
+      featured: true,
+      tag: 'Khas Nusantara',
+      image: 'assets/images/space-bistro-interior.jpg',
+      imageWidth: 1376,
+      imageHeight: 768,
+      imageAlt: 'Meja makan kayu hangat di ruang semi-terbuka Piknik Coffee dan Bistro'
     },
     {
-      id: 'fish-n-fries',
-      name: 'Fish N Fries',
+      id: 'nasi-goreng-kari-cumi',
+      name: 'Nasi Goreng Kari Sapi, Cumi Ijo & Katsu',
       category: 'bistro',
-      priceRange: '±Rp31.000',
-      description: 'Fillet ikan dori berbalut tepung renyah dengan kentang goreng dan saus tartar segar.'
+      priceRange: 'Rp25.000 - Rp31.000',
+      description: 'Aneka nasi goreng bistro mulai dari bumbu kari sapi, cumi sambal ijo, seafood, hingga topping ayam katsu.'
     },
     {
-      id: 'nasi-goreng-ricebowl',
-      name: 'Nasi Goreng & Rice Bowl Nusantara',
+      id: 'ayam-bakar-serundeng-penyet',
+      name: 'Ayam Bakar, Serundeng & Penyet Sambal Matah',
       category: 'bistro',
-      priceRange: 'Rp19.000 - Rp35.000',
-      description: 'Pilihan nasi goreng bumbu rempah rumahan dan rice bowl hangat dengan lauk ayam atau sapi.'
+      priceRange: 'Rp27.500 - Rp30.000',
+      description: 'Olahan ayam ungkep bumbu rempah disajikan dengan nasi hangat dan pilihan sambal bawang, hijau, atau matah.'
     },
     {
-      id: 'chicken-cheese-pizza',
-      name: 'Chicken Cheese & Say Cheese Pizza',
-      category: 'pizza-burger',
-      priceRange: 'Rp30.000 - Rp34.000',
-      description: 'Loyang pizza gurih dengan taburan keju berlimpah dan potongan ayam bumbu panggang.'
+      id: 'bakmie-kwetiaw-capcay',
+      name: 'Bakmie, Kwetiaw & Capcay Sapi / Seafood',
+      category: 'bistro',
+      priceRange: 'Rp22.000 - Rp31.000',
+      description: 'Masakan wajan panas berbumbu gurih dengan isian irisan daging sapi, ayam, atau hasil laut segar.'
     },
     {
-      id: 'beef-cheese-burger',
-      name: 'Beef & Chicken Cheese Burger',
-      category: 'pizza-burger',
-      priceRange: 'Rp26.500 - Rp30.000',
-      description: 'Roti bun lembut berisi patty daging panggang, lembaran keju, selada renyah, dan saus spesial.'
+      id: 'spaghetti-mac-cheese',
+      name: 'Spaghetti Carbonara, Aglio Olio & Mac and Cheese',
+      category: 'western-bowl',
+      priceRange: 'Rp27.000 - Rp34.000',
+      description: 'Ragam pasta Italia dan makaroni panggang saus keju lembut yang pas dinikmati saat kumpul sore maupun malam.'
     },
     {
-      id: 'slow-morning-latte',
-      name: 'Hot Cafe Latte & Croissant Pagi',
+      id: 'rice-bowl-bistro',
+      name: 'Rice Bowl Beef Bulgogi, Chicken Matah & Dori',
+      category: 'western-bowl',
+      priceRange: 'Rp22.500 - Rp30.000',
+      description: 'Semangkuk nasi hangat praktis dengan pilihan lauk sapi bulgogi, lada hitam, dori asam manis, atau ayam barbeque.'
+    },
+    {
+      id: 'burger-hotdog-bistro',
+      name: 'Beef Burger & Hotdog Bistro Series',
+      category: 'western-bowl',
+      priceRange: 'Rp25.000 - Rp32.000',
+      description: 'Roti panggang lembut berisi patty daging sapi atau sosis gurih, keju lembaran, selada renyah, dan saus spesial.'
+    },
+    {
+      id: 'signature-piknik-coffee',
+      name: 'Signature Coffee (Butterscotch, Pandan & Salted Caramel)',
+      category: 'drinks',
+      priceRange: 'Rp22.000 - Rp28.000',
+      description: 'Kreasi kopi susu racikan barista Piknik termasuk varian Butterscotch Regal, Pandan Latte, Kopi Susu Avocado, dan Cold Brew.'
+    },
+    {
+      id: 'matcha-choco-mocktail',
+      name: 'Matcha, Choco, Yakult & Mocktail Series',
       category: 'drinks',
       priceRange: 'Rp18.000 - Rp28.000',
-      description: 'Sajian pembuka Slow Morning mulai pukul 07.00 WIB dengan seduhan espresso susu hangat.'
+      description: 'Minuman segar non-kopi mulai dari matcha creamy, cokelat pekat, milkshake, hingga mocktail buah dingin.'
     },
     {
-      id: 'matcha-mocktail',
-      name: 'Matcha, Choco & Fresh Mocktail',
-      category: 'drinks',
-      priceRange: 'Rp15.000 - Rp30.000',
-      description: 'Pilihan minuman non-kopi menyegarkan mulai dari matcha creamy, cokelat pekat, hingga yakult dan mocktail buah.'
-    },
-    {
-      id: 'piknik-javanese-salad',
-      name: 'Piknik & Javanese Salad',
+      id: 'brulee-bomb-churros',
+      name: 'Brulee Bomb, Churros & Tahu Walik',
       category: 'snacks',
-      priceRange: '±Rp31.500',
-      description: 'Sepiring sayuran segar renyah dengan siraman saus racikan dapur Piknik.'
+      priceRange: 'Rp15.000 - Rp25.000',
+      description: 'Kudapan gurih dan manis terlaris untuk teman mengobrol sambil menikmati panggung musik akustik.'
     },
     {
-      id: 'churros-pisang-bakar',
-      name: 'Churros Klasik & Pisang Bakar',
+      id: 'pizza-banana-pisang-bakar',
+      name: 'Pizza Banana Caramel, Pisang Bakar & Cireng',
       category: 'snacks',
-      priceRange: 'Rp15.500 - Rp20.000',
-      description: 'Camilan manis hangat bertabur gula kayu manis, cokelat, atau keju parut untuk teman mengobrol sore.'
+      priceRange: 'Rp15.000 - Rp25.000',
+      description: 'Sajian manis karamel pisang hangat, bakwan jagung renyah, dan jamur crispy pendamping kopi.'
     }
   ];
 
@@ -310,7 +317,7 @@
   function formatReservationMessage(clean) {
     var lines = [
       'Halo Admin Piknik Coffee & Bistro,',
-      'Saya ingin melakukan reservasi meja dengan detail berikut:',
+      'Saya ingin melakukan reservasi meja di outlet Jl. Ahmad Yani dengan detail berikut:',
       '',
       'Nama Pemesan: ' + clean.name,
       'Tanggal: ' + clean.date,
